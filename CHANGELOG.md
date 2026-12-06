@@ -77,3 +77,16 @@
 - Preserved custom Nitro profile colours.
 - Preserved dark mode compatibility.
 - Completed final live testing.
+
+## v1.0.34–v1.0.38
+
+- Recoloured full and mini profile scrollbars.
+- Recoloured the server member list scrollbar.
+- Recoloured profile editor and widget scrollbars.
+- Preserved original thin scrollbar dimensions.
+- Unified scrollbar interaction colours.
+- Preserved custom Nitro profile backgrounds.
+- Completed final light mode testing.
+- Confirmed functional dark mode compatibility.
+- Added project logo and screenshot gallery.
+- Redesigned the project README.
