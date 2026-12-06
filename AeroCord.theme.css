@@ -1,7 +1,7 @@
 /**
  * @name AeroCord
  * @description Windows 7 Aero-inspired extension of SkeuoCord for Vesktop/Vencord. Light and dark mode.
- * @version 1.0.19
+ * @version 1.0.33
  * @author AeroCord contributors
  */
 
@@ -6918,3 +6918,979 @@ html .theme-light .contentRegionScroller_jnk11m.scrollerBase_tqapBM.auto_tqapBM:
 }
 
 :is(#app-mount, html) :is(.theme-light, .theme-light *).accountPopoutButtonWrapper_g6VwXp:not(.theme-dark, .theme-dark *) > .accountPopoutButton_g6VwXp:focus-visible { outline: 2px solid #409cff !important; outline-offset: -2px !important; }
+/* AeroCord v1.0.20 test — friends, server navigation and channel dialogs */
+
+:is(#app-mount, html) :is(.theme-light, .theme-light *).peopleList_wVFOQW:not(.theme-dark, .theme-dark *) .peopleListItem_y75PxA:not(.theme-dark, .theme-dark *):is(:active,:has(> .rowButton_y75PxA:is(:active,[data-pressed="true"],[data-pressed=""]))):not(:has(.actionButton_5GqXgh:active)) {
+    background: linear-gradient(180deg,#9ec5e7,#e1f1ff) !important;
+    border-color: #569de5 !important;
+    box-shadow: inset 0 0 0 1px #569de5,inset 0 0 0 2px #ffffff99 !important;
+    border-radius: 4px !important;
+}
+
+:is(#app-mount, html) :is(.theme-light, .theme-light *).peopleList_wVFOQW:not(.theme-dark, .theme-dark *) .peopleListItem_y75PxA:not(.theme-dark, .theme-dark *) > .rowButton_y75PxA:is(:hover,:active,[data-pressed="true"],[data-pressed=""]) {
+    background: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+}
+
+:is(#app-mount, html) :is(.theme-light, .theme-light *).peopleList_wVFOQW:not(.theme-dark, .theme-dark *) .peopleListItem_y75PxA:not(.theme-dark, .theme-dark *):has(> .rowButton_y75PxA:focus-visible) {
+    outline: 2px solid #409cff !important;
+    outline-offset: -2px !important;
+}
+
+:is(#app-mount, html) :is(.theme-light, .theme-light *).peopleList_wVFOQW:not(.theme-dark, .theme-dark *) .peopleListItem_y75PxA:not(.theme-dark, .theme-dark *) .actionButton_5GqXgh {
+    background: linear-gradient(180deg,#ffffff 0%,#eaf3fb 48%,#bfd4e8 52%,#e4effa 100%) !important;
+    background-color: #9aafc3 !important;
+    border-color: #9aafc3 !important;
+    box-shadow: inset 0 0 0 1px #ffffffcc,0 1px 2px #00000012 !important;
+    color: #263d54 !important;
+    border-radius: 4px !important;
+}
+
+:is(#app-mount, html) :is(.theme-light, .theme-light *).peopleList_wVFOQW:not(.theme-dark, .theme-dark *) .peopleListItem_y75PxA:not(.theme-dark, .theme-dark *) .actionButton_5GqXgh:not(:disabled,[aria-disabled="true"],[data-disabled="true"]):is(:hover,[data-hovered="true"],[data-hovered=""]) {
+    background: linear-gradient(180deg,#f5fbff,#c4e3fc) !important;
+    background-color: #8ab9df !important;
+    border-color: #8ab9df !important;
+    box-shadow: inset 0 0 0 1px #ffffffdd,0 0 4px #69b8ff33 !important;
+    color: #263d54 !important;
+    border-radius: 4px !important;
+}
+
+:is(#app-mount, html) :is(.theme-light, .theme-light *).peopleList_wVFOQW:not(.theme-dark, .theme-dark *) .peopleListItem_y75PxA:not(.theme-dark, .theme-dark *) .actionButton_5GqXgh:not(:disabled,[aria-disabled="true"],[data-disabled="true"]):is(:active,[data-pressed="true"],[data-pressed=""]) {
+    background: linear-gradient(180deg,#9ec5e7,#e1f1ff) !important;
+    background-color: #569de5 !important;
+    border-color: #569de5 !important;
+    box-shadow: inset 0 1px 4px #355e852e,inset 0 0 0 1px #ffffff99 !important;
+    color: #263d54 !important;
+    border-radius: 4px !important;
+}
+
+:is(#app-mount, html) :is(.theme-light, .theme-light *).peopleList_wVFOQW:not(.theme-dark, .theme-dark *) .peopleListItem_y75PxA:not(.theme-dark, .theme-dark *) .actionButton_5GqXgh:focus-visible {
+    outline: 2px solid #409cff !important;
+    outline-offset: 2px !important;
+}
+
+:is(#app-mount, html) :is(.theme-light, .theme-light *).peopleList_wVFOQW:not(.theme-dark, .theme-dark *) .peopleListItem_y75PxA:not(.theme-dark, .theme-dark *) .actionButton_5GqXgh .icon_5GqXgh {
+    color: inherit !important;
+}
+
+:is(#app-mount, html) :is(.theme-light, .theme-light *).topPill_6zZYhF:not(.theme-dark, .theme-dark *) .item_zrUwGA.item_6zZYhF[role="tab"]:not(.addFriend_zrUwGA,[aria-label="Add Friend"]):not(.theme-dark, .theme-dark *):not(:disabled,[aria-disabled="true"],[data-disabled="true"]):is(:hover,[data-hovered="true"],[data-hovered=""]) {
+    background: linear-gradient(180deg,#f5fbff,#c4e3fc) !important;
+    border-color: #8ab9df !important;
+    box-shadow: inset 0 0 0 1px #ffffffdd,0 0 4px #69b8ff33 !important;
+    color: #263d54 !important;
+}
+
+:is(#app-mount, html) :is(.theme-light, .theme-light *).topPill_6zZYhF:not(.theme-dark, .theme-dark *) .item_zrUwGA.item_6zZYhF[role="tab"]:not(.addFriend_zrUwGA,[aria-label="Add Friend"]):not(.theme-dark, .theme-dark *):not(:disabled,[aria-disabled="true"],[data-disabled="true"]):is(.selected_6zZYhF,[aria-selected="true"]) {
+    background: linear-gradient(180deg,#e5f3ff,#a9d2f3) !important;
+    border-color: #569de5 !important;
+    box-shadow: inset 0 0 0 1px #569de5,inset 0 0 0 2px #ffffffbb !important;
+    color: #263d54 !important;
+}
+
+:is(#app-mount, html) :is(.theme-light, .theme-light *).topPill_6zZYhF:not(.theme-dark, .theme-dark *) .item_zrUwGA.item_6zZYhF[role="tab"]:not(.addFriend_zrUwGA,[aria-label="Add Friend"]):not(.theme-dark, .theme-dark *):not(:disabled,[aria-disabled="true"],[data-disabled="true"]):is(:active,[data-pressed="true"],[data-pressed=""]) {
+    background: linear-gradient(180deg,#9ec5e7,#e1f1ff) !important;
+    background-color: #9ec5e7 !important;
+    border-color: #569de5 !important;
+    box-shadow: inset 0 1px 4px #355e852e,inset 0 0 0 1px #ffffff99 !important;
+    color: #263d54 !important;
+}
+
+:is(#app-mount, html) :is(.theme-light, .theme-light *).topPill_6zZYhF:not(.theme-dark, .theme-dark *) .item_zrUwGA.item_6zZYhF[role="tab"]:not(.addFriend_zrUwGA,[aria-label="Add Friend"]):not(.theme-dark, .theme-dark *):is(:hover,:active,[aria-selected="true"],[data-pressed="true"],[data-pressed=""]) .itemText_6zZYhF {
+    color: #263d54 !important;
+}
+
+:is(#app-mount, html) :is(.theme-light, .theme-light *).circleIconButton_g8YUxD:is([aria-label="Add a Server"],[aria-label="Discover"],.discoveryIcon_5dqHTG):not(.theme-dark, .theme-dark *) {
+    background: linear-gradient(180deg,#ffffff 0%,#eaf3fb 48%,#bfd4e8 52%,#e4effa 100%) !important;
+    background-color: #9aafc3 !important;
+    border-color: #9aafc3 !important;
+    box-shadow: inset 0 0 0 1px #ffffffcc,0 1px 2px #00000012 !important;
+    color: #23834f !important;
+}
+
+:is(#app-mount, html) :is(.theme-light, .theme-light *).circleIconButton_g8YUxD:is([aria-label="Add a Server"],[aria-label="Discover"],.discoveryIcon_5dqHTG):not(.theme-dark, .theme-dark *):not(:disabled,[aria-disabled="true"],[data-disabled="true"]):is(:hover,[data-hovered="true"],[data-hovered=""]) {
+    background: linear-gradient(180deg,#f5fbff,#c4e3fc) !important;
+    background-color: #8ab9df !important;
+    border-color: #8ab9df !important;
+    box-shadow: inset 0 0 0 1px #ffffffdd,0 0 4px #69b8ff33 !important;
+    color: #23834f !important;
+}
+
+:is(#app-mount, html) :is(.theme-light, .theme-light *).circleIconButton_g8YUxD:is([aria-label="Add a Server"],[aria-label="Discover"],.discoveryIcon_5dqHTG):not(.theme-dark, .theme-dark *):not(:disabled,[aria-disabled="true"],[data-disabled="true"]):is(:active,[data-pressed="true"],[data-pressed=""]) {
+    background: linear-gradient(180deg,#9ec5e7,#e1f1ff) !important;
+    background-color: #569de5 !important;
+    border-color: #569de5 !important;
+    box-shadow: inset 0 1px 4px #355e852e,inset 0 0 0 1px #ffffff99 !important;
+    color: #23834f !important;
+}
+
+:is(#app-mount, html) :is(.theme-light, .theme-light *).circleIconButton_g8YUxD:is([aria-label="Add a Server"],[aria-label="Discover"],.discoveryIcon_5dqHTG):not(.theme-dark, .theme-dark *):focus-visible {
+    outline: 2px solid #409cff !important;
+    outline-offset: 2px !important;
+}
+
+:is(#app-mount, html) :is(.theme-light, .theme-light *).circleIconButton_g8YUxD:is([aria-label="Add a Server"],[aria-label="Discover"],.discoveryIcon_5dqHTG):not(.theme-dark, .theme-dark *) .circleIcon_g8YUxD {
+    color: inherit !important;
+}
+
+:is(#app-mount, html) :is(.theme-light, .theme-light *).circleIconButton_g8YUxD:is([aria-label="Add a Server"],[aria-label="Discover"],.discoveryIcon_5dqHTG):not(.theme-dark, .theme-dark *)[aria-selected="true"] {
+    background: linear-gradient(180deg,#e5f3ff,#a9d2f3) !important;
+    border-color: #569de5 !important;
+    box-shadow: inset 0 0 0 1px #569de5,inset 0 0 0 2px #ffffffbb !important;
+}
+
+:is(#app-mount, html) :is(.theme-light, .theme-light *).circleIconButton_g8YUxD:is([aria-label="Add a Server"],[aria-label="Discover"],.discoveryIcon_5dqHTG):not(.theme-dark, .theme-dark *):is(:active,[data-pressed="true"],[data-pressed=""]) {
+    background: linear-gradient(180deg,#9ec5e7,#e1f1ff) !important;
+    border-color: #569de5 !important;
+    box-shadow: inset 0 1px 4px #355e852e,inset 0 0 0 1px #ffffff99 !important;
+}
+
+:is(#app-mount, html) :is(.theme-light, .theme-light *).inviteRow_COIWNl:not(.theme-dark, .theme-dark *) {
+    background: linear-gradient(180deg,#f9fcff,#d3e2f0) !important;
+    border-color: #9aafc3 !important;
+    box-shadow: inset 0 0 0 1px #9aafc3,inset 0 0 0 2px #ffffffaa !important;
+    border-radius: 4px !important;
+}
+
+:is(#app-mount, html) :is(.theme-light, .theme-light *).inviteRow_COIWNl:not(.theme-dark, .theme-dark *):is(:hover,:focus-within) {
+    background: linear-gradient(180deg,#f5fbff,#c4e3fc) !important;
+    border-color: #8ab9df !important;
+    box-shadow: inset 0 0 0 1px #8ab9df,inset 0 0 0 2px #ffffffbb !important;
+}
+
+:is(#app-mount, html) :is(.theme-light, .theme-light *).layout_cZux1n:has(> .inputWrapper_cZux1n input.input_cZux1n[readonly]):not(.theme-dark, .theme-dark *) {
+    background: linear-gradient(#e8f0f8,#ffffff) !important;
+    border-color: #8da6bf !important;
+    box-shadow: inset 0 0 0 1px #8da6bf,inset 0 1px 3px #708ba322 !important;
+}
+
+:is(#app-mount, html) :is(.theme-light, .theme-light *).layout_cZux1n:has(> .inputWrapper_cZux1n input.input_cZux1n[readonly]):not(.theme-dark, .theme-dark *) .inputWrapper_cZux1n {
+    background: transparent !important;
+    box-shadow: none !important;
+    border-color: transparent !important;
+}
+
+:is(#app-mount, html) :is(.theme-light, .theme-light *).layout_cZux1n:has(> .inputWrapper_cZux1n input.input_cZux1n[readonly]):not(.theme-dark, .theme-dark *) input.input_cZux1n {
+    background: transparent !important;
+    color: #263d54 !important;
+    box-shadow: none !important;
+    border: 0 !important;
+    outline: none !important;
+}
+
+:is(#app-mount, html) :is(.theme-light, .theme-light *).layout_cZux1n:has(> .inputWrapper_cZux1n input.input_cZux1n[readonly]):not(.theme-dark, .theme-dark *):focus-within {
+    border-color: #409cff !important;
+    box-shadow: inset 0 0 0 1px #409cff,0 0 4px #429dff55 !important;
+}
+
+:is(#app-mount, html) :is(.theme-light, .theme-light *).wrapper_UcGqzv.container_0PLWhS:has(.emojiButton_GTawiK):not(.theme-dark, .theme-dark *) {
+    background: linear-gradient(#e8f0f8,#ffffff) !important;
+    border-color: #8da6bf !important;
+    box-shadow: inset 0 0 0 1px #8da6bf,inset 0 1px 3px #708ba322 !important;
+    color: #263d54 !important;
+    --input-icon-default: #375873 !important;
+}
+
+:is(#app-mount, html) :is(.theme-light, .theme-light *).wrapper_UcGqzv.container_0PLWhS:has(.emojiButton_GTawiK):not(.theme-dark, .theme-dark *):focus-within {
+    border-color: #409cff !important;
+    box-shadow: inset 0 0 0 1px #409cff,0 0 4px #429dff55 !important;
+}
+
+:is(#app-mount, html) :is(.theme-light, .theme-light *).wrapper_UcGqzv.container_0PLWhS:has(.emojiButton_GTawiK):not(.theme-dark, .theme-dark *) input.input_0PLWhS {
+    background: transparent !important;
+    box-shadow: none !important;
+    border: 0 !important;
+    outline: none !important;
+    color: #263d54 !important;
+}
+
+:is(#app-mount, html) :is(.theme-light, .theme-light *).wrapper_UcGqzv.container_0PLWhS:has(.emojiButton_GTawiK):not(.theme-dark, .theme-dark *) input.input_0PLWhS::placeholder {
+    color: #64788c !important;
+    opacity: 1 !important;
+}
+
+:is(#app-mount, html) :is(.theme-light, .theme-light *).inviteRow_COIWNl:not(.theme-dark, .theme-dark *) .inviteRowActions_COIWNl button.button_F7qvhY:is(.primary_F7qvhY,.secondary_F7qvhY),
+:is(#app-mount, html) :is(.theme-light, .theme-light *).layout_cZux1n:has(> .inputWrapper_cZux1n input.input_cZux1n[readonly]):not(.theme-dark, .theme-dark *) button.button_cZux1n.button_9OQtot,
+:is(#app-mount, html) :is(.theme-light, .theme-light *):is([role="dialog"],[aria-modal="true"]):has(.layout_cZux1n input.input_cZux1n[readonly]):not(.theme-dark, .theme-dark *) :is(button,[role="button"]):is([aria-label="Close"],[class*="closeButton_"]),
+:is(#app-mount, html) :is(.theme-light, .theme-light *):is([role="dialog"],[aria-modal="true"]):has(.emojiButton_GTawiK):not(.theme-dark, .theme-dark *) :is(button,[role="button"]):is([aria-label="Close"],[class*="closeButton_"]),
+:is(#app-mount, html) :is(.theme-light, .theme-light *):is([role="dialog"],[aria-modal="true"]):has(.emojiButton_GTawiK):not(.theme-dark, .theme-dark *) button.button_F7qvhY:is(.primary_F7qvhY,.secondary_F7qvhY,.tertiary_F7qvhY):not([class*="danger_"],[class*="critical_"]),
+:is(#app-mount, html) :is(.theme-light, .theme-light *):is([role="dialog"],[aria-modal="true"]):has(.emojiButton_GTawiK):not(.theme-dark, .theme-dark *) button.button_9OQtot:is(.colorBrand_9OQtot,.colorPrimary_9OQtot,.colorWhite_9OQtot):not(.colorRed_9OQtot),
+:is(#app-mount, html) :is(.theme-light, .theme-light *).chatContent_z_gUBg:not(.theme-dark, .theme-dark *) button.button_F7qvhY:is(.primary_F7qvhY,.secondary_F7qvhY,.tertiary_F7qvhY):has(.icon_F7qvhY path[d^="m13.96 5.46 4.58 4.58"]):not(.theme-dark, .theme-dark *) {
+    background: linear-gradient(180deg,#ffffff 0%,#eaf3fb 48%,#bfd4e8 52%,#e4effa 100%) !important;
+    background-color: #9aafc3 !important;
+    border-color: #9aafc3 !important;
+    box-shadow: inset 0 0 0 1px #ffffffcc,0 1px 2px #00000012 !important;
+    color: #263d54 !important;
+    border-radius: 4px !important;
+}
+
+:is(#app-mount, html) :is(.theme-light, .theme-light *).inviteRow_COIWNl:not(.theme-dark, .theme-dark *) .inviteRowActions_COIWNl button.button_F7qvhY:is(.primary_F7qvhY,.secondary_F7qvhY):not(:disabled,[aria-disabled="true"],[data-disabled="true"]):is(:hover,[data-hovered="true"],[data-hovered=""]),
+:is(#app-mount, html) :is(.theme-light, .theme-light *).layout_cZux1n:has(> .inputWrapper_cZux1n input.input_cZux1n[readonly]):not(.theme-dark, .theme-dark *) button.button_cZux1n.button_9OQtot:not(:disabled,[aria-disabled="true"],[data-disabled="true"]):is(:hover,[data-hovered="true"],[data-hovered=""]),
+:is(#app-mount, html) :is(.theme-light, .theme-light *):is([role="dialog"],[aria-modal="true"]):has(.layout_cZux1n input.input_cZux1n[readonly]):not(.theme-dark, .theme-dark *) :is(button,[role="button"]):is([aria-label="Close"],[class*="closeButton_"]):not(:disabled,[aria-disabled="true"],[data-disabled="true"]):is(:hover,[data-hovered="true"],[data-hovered=""]),
+:is(#app-mount, html) :is(.theme-light, .theme-light *):is([role="dialog"],[aria-modal="true"]):has(.emojiButton_GTawiK):not(.theme-dark, .theme-dark *) :is(button,[role="button"]):is([aria-label="Close"],[class*="closeButton_"]):not(:disabled,[aria-disabled="true"],[data-disabled="true"]):is(:hover,[data-hovered="true"],[data-hovered=""]),
+:is(#app-mount, html) :is(.theme-light, .theme-light *):is([role="dialog"],[aria-modal="true"]):has(.emojiButton_GTawiK):not(.theme-dark, .theme-dark *) button.button_F7qvhY:is(.primary_F7qvhY,.secondary_F7qvhY,.tertiary_F7qvhY):not([class*="danger_"],[class*="critical_"]):not(:disabled,[aria-disabled="true"],[data-disabled="true"]):is(:hover,[data-hovered="true"],[data-hovered=""]),
+:is(#app-mount, html) :is(.theme-light, .theme-light *):is([role="dialog"],[aria-modal="true"]):has(.emojiButton_GTawiK):not(.theme-dark, .theme-dark *) button.button_9OQtot:is(.colorBrand_9OQtot,.colorPrimary_9OQtot,.colorWhite_9OQtot):not(.colorRed_9OQtot):not(:disabled,[aria-disabled="true"],[data-disabled="true"]):is(:hover,[data-hovered="true"],[data-hovered=""]),
+:is(#app-mount, html) :is(.theme-light, .theme-light *).chatContent_z_gUBg:not(.theme-dark, .theme-dark *) button.button_F7qvhY:is(.primary_F7qvhY,.secondary_F7qvhY,.tertiary_F7qvhY):has(.icon_F7qvhY path[d^="m13.96 5.46 4.58 4.58"]):not(.theme-dark, .theme-dark *):not(:disabled,[aria-disabled="true"],[data-disabled="true"]):is(:hover,[data-hovered="true"],[data-hovered=""]) {
+    background: linear-gradient(180deg,#f5fbff,#c4e3fc) !important;
+    background-color: #8ab9df !important;
+    border-color: #8ab9df !important;
+    box-shadow: inset 0 0 0 1px #ffffffdd,0 0 4px #69b8ff33 !important;
+    color: #263d54 !important;
+    border-radius: 4px !important;
+}
+
+:is(#app-mount, html) :is(.theme-light, .theme-light *).inviteRow_COIWNl:not(.theme-dark, .theme-dark *) .inviteRowActions_COIWNl button.button_F7qvhY:is(.primary_F7qvhY,.secondary_F7qvhY):not(:disabled,[aria-disabled="true"],[data-disabled="true"]):is(:active,[data-pressed="true"],[data-pressed=""]),
+:is(#app-mount, html) :is(.theme-light, .theme-light *).layout_cZux1n:has(> .inputWrapper_cZux1n input.input_cZux1n[readonly]):not(.theme-dark, .theme-dark *) button.button_cZux1n.button_9OQtot:not(:disabled,[aria-disabled="true"],[data-disabled="true"]):is(:active,[data-pressed="true"],[data-pressed=""]),
+:is(#app-mount, html) :is(.theme-light, .theme-light *):is([role="dialog"],[aria-modal="true"]):has(.layout_cZux1n input.input_cZux1n[readonly]):not(.theme-dark, .theme-dark *) :is(button,[role="button"]):is([aria-label="Close"],[class*="closeButton_"]):not(:disabled,[aria-disabled="true"],[data-disabled="true"]):is(:active,[data-pressed="true"],[data-pressed=""]),
+:is(#app-mount, html) :is(.theme-light, .theme-light *):is([role="dialog"],[aria-modal="true"]):has(.emojiButton_GTawiK):not(.theme-dark, .theme-dark *) :is(button,[role="button"]):is([aria-label="Close"],[class*="closeButton_"]):not(:disabled,[aria-disabled="true"],[data-disabled="true"]):is(:active,[data-pressed="true"],[data-pressed=""]),
+:is(#app-mount, html) :is(.theme-light, .theme-light *):is([role="dialog"],[aria-modal="true"]):has(.emojiButton_GTawiK):not(.theme-dark, .theme-dark *) button.button_F7qvhY:is(.primary_F7qvhY,.secondary_F7qvhY,.tertiary_F7qvhY):not([class*="danger_"],[class*="critical_"]):not(:disabled,[aria-disabled="true"],[data-disabled="true"]):is(:active,[data-pressed="true"],[data-pressed=""]),
+:is(#app-mount, html) :is(.theme-light, .theme-light *):is([role="dialog"],[aria-modal="true"]):has(.emojiButton_GTawiK):not(.theme-dark, .theme-dark *) button.button_9OQtot:is(.colorBrand_9OQtot,.colorPrimary_9OQtot,.colorWhite_9OQtot):not(.colorRed_9OQtot):not(:disabled,[aria-disabled="true"],[data-disabled="true"]):is(:active,[data-pressed="true"],[data-pressed=""]),
+:is(#app-mount, html) :is(.theme-light, .theme-light *).chatContent_z_gUBg:not(.theme-dark, .theme-dark *) button.button_F7qvhY:is(.primary_F7qvhY,.secondary_F7qvhY,.tertiary_F7qvhY):has(.icon_F7qvhY path[d^="m13.96 5.46 4.58 4.58"]):not(.theme-dark, .theme-dark *):not(:disabled,[aria-disabled="true"],[data-disabled="true"]):is(:active,[data-pressed="true"],[data-pressed=""]) {
+    background: linear-gradient(180deg,#9ec5e7,#e1f1ff) !important;
+    background-color: #569de5 !important;
+    border-color: #569de5 !important;
+    box-shadow: inset 0 1px 4px #355e852e,inset 0 0 0 1px #ffffff99 !important;
+    color: #263d54 !important;
+    border-radius: 4px !important;
+}
+
+:is(#app-mount, html) :is(.theme-light, .theme-light *).inviteRow_COIWNl:not(.theme-dark, .theme-dark *) .inviteRowActions_COIWNl button.button_F7qvhY:is(.primary_F7qvhY,.secondary_F7qvhY):is(:disabled,[aria-disabled="true"],[data-disabled="true"]),
+:is(#app-mount, html) :is(.theme-light, .theme-light *).layout_cZux1n:has(> .inputWrapper_cZux1n input.input_cZux1n[readonly]):not(.theme-dark, .theme-dark *) button.button_cZux1n.button_9OQtot:is(:disabled,[aria-disabled="true"],[data-disabled="true"]),
+:is(#app-mount, html) :is(.theme-light, .theme-light *):is([role="dialog"],[aria-modal="true"]):has(.layout_cZux1n input.input_cZux1n[readonly]):not(.theme-dark, .theme-dark *) :is(button,[role="button"]):is([aria-label="Close"],[class*="closeButton_"]):is(:disabled,[aria-disabled="true"],[data-disabled="true"]),
+:is(#app-mount, html) :is(.theme-light, .theme-light *):is([role="dialog"],[aria-modal="true"]):has(.emojiButton_GTawiK):not(.theme-dark, .theme-dark *) :is(button,[role="button"]):is([aria-label="Close"],[class*="closeButton_"]):is(:disabled,[aria-disabled="true"],[data-disabled="true"]),
+:is(#app-mount, html) :is(.theme-light, .theme-light *):is([role="dialog"],[aria-modal="true"]):has(.emojiButton_GTawiK):not(.theme-dark, .theme-dark *) button.button_F7qvhY:is(.primary_F7qvhY,.secondary_F7qvhY,.tertiary_F7qvhY):not([class*="danger_"],[class*="critical_"]):is(:disabled,[aria-disabled="true"],[data-disabled="true"]),
+:is(#app-mount, html) :is(.theme-light, .theme-light *):is([role="dialog"],[aria-modal="true"]):has(.emojiButton_GTawiK):not(.theme-dark, .theme-dark *) button.button_9OQtot:is(.colorBrand_9OQtot,.colorPrimary_9OQtot,.colorWhite_9OQtot):not(.colorRed_9OQtot):is(:disabled,[aria-disabled="true"],[data-disabled="true"]),
+:is(#app-mount, html) :is(.theme-light, .theme-light *).chatContent_z_gUBg:not(.theme-dark, .theme-dark *) button.button_F7qvhY:is(.primary_F7qvhY,.secondary_F7qvhY,.tertiary_F7qvhY):has(.icon_F7qvhY path[d^="m13.96 5.46 4.58 4.58"]):not(.theme-dark, .theme-dark *):is(:disabled,[aria-disabled="true"],[data-disabled="true"]) {
+    background: linear-gradient(#edf2f7,#cedbe7) !important;
+    background-color: #a9b9c9 !important;
+    border-color: #a9b9c9 !important;
+    box-shadow: inset 0 0 0 1px #ffffff99 !important;
+    color: #64778a !important;
+    border-radius: 4px !important;
+}
+
+:is(#app-mount, html) :is(.theme-light, .theme-light *).inviteRow_COIWNl:not(.theme-dark, .theme-dark *) .inviteRowActions_COIWNl button.button_F7qvhY:is(.primary_F7qvhY,.secondary_F7qvhY):focus-visible,
+:is(#app-mount, html) :is(.theme-light, .theme-light *).layout_cZux1n:has(> .inputWrapper_cZux1n input.input_cZux1n[readonly]):not(.theme-dark, .theme-dark *) button.button_cZux1n.button_9OQtot:focus-visible,
+:is(#app-mount, html) :is(.theme-light, .theme-light *):is([role="dialog"],[aria-modal="true"]):has(.layout_cZux1n input.input_cZux1n[readonly]):not(.theme-dark, .theme-dark *) :is(button,[role="button"]):is([aria-label="Close"],[class*="closeButton_"]):focus-visible,
+:is(#app-mount, html) :is(.theme-light, .theme-light *):is([role="dialog"],[aria-modal="true"]):has(.emojiButton_GTawiK):not(.theme-dark, .theme-dark *) :is(button,[role="button"]):is([aria-label="Close"],[class*="closeButton_"]):focus-visible,
+:is(#app-mount, html) :is(.theme-light, .theme-light *):is([role="dialog"],[aria-modal="true"]):has(.emojiButton_GTawiK):not(.theme-dark, .theme-dark *) button.button_F7qvhY:is(.primary_F7qvhY,.secondary_F7qvhY,.tertiary_F7qvhY):not([class*="danger_"],[class*="critical_"]):focus-visible,
+:is(#app-mount, html) :is(.theme-light, .theme-light *):is([role="dialog"],[aria-modal="true"]):has(.emojiButton_GTawiK):not(.theme-dark, .theme-dark *) button.button_9OQtot:is(.colorBrand_9OQtot,.colorPrimary_9OQtot,.colorWhite_9OQtot):not(.colorRed_9OQtot):focus-visible,
+:is(#app-mount, html) :is(.theme-light, .theme-light *).chatContent_z_gUBg:not(.theme-dark, .theme-dark *) button.button_F7qvhY:is(.primary_F7qvhY,.secondary_F7qvhY,.tertiary_F7qvhY):has(.icon_F7qvhY path[d^="m13.96 5.46 4.58 4.58"]):not(.theme-dark, .theme-dark *):focus-visible {
+    outline: 2px solid #409cff !important;
+    outline-offset: 2px !important;
+}
+
+:is(#app-mount, html) :is(.theme-light, .theme-light *).inviteRow_COIWNl:not(.theme-dark, .theme-dark *) .inviteRowActions_COIWNl button.button_F7qvhY:is(.primary_F7qvhY,.secondary_F7qvhY) [data-text-variant],
+:is(#app-mount, html) :is(.theme-light, .theme-light *).layout_cZux1n:has(> .inputWrapper_cZux1n input.input_cZux1n[readonly]):not(.theme-dark, .theme-dark *) button.button_cZux1n.button_9OQtot .contents_9OQtot,
+:is(#app-mount, html) :is(.theme-light, .theme-light *):is([role="dialog"],[aria-modal="true"]):has(.emojiButton_GTawiK):not(.theme-dark, .theme-dark *) button.button_F7qvhY:is(.primary_F7qvhY,.secondary_F7qvhY,.tertiary_F7qvhY):not([class*="danger_"],[class*="critical_"]) [data-text-variant],
+:is(#app-mount, html) :is(.theme-light, .theme-light *):is([role="dialog"],[aria-modal="true"]):has(.emojiButton_GTawiK):not(.theme-dark, .theme-dark *) button.button_9OQtot:is(.colorBrand_9OQtot,.colorPrimary_9OQtot,.colorWhite_9OQtot):not(.colorRed_9OQtot) .contents_9OQtot,
+:is(#app-mount, html) :is(.theme-light, .theme-light *).chatContent_z_gUBg:not(.theme-dark, .theme-dark *) button.button_F7qvhY:is(.primary_F7qvhY,.secondary_F7qvhY,.tertiary_F7qvhY):has(.icon_F7qvhY path[d^="m13.96 5.46 4.58 4.58"]):not(.theme-dark, .theme-dark *) [data-text-variant],
+:is(#app-mount, html) :is(.theme-light, .theme-light *).chatContent_z_gUBg:not(.theme-dark, .theme-dark *) button.button_F7qvhY:is(.primary_F7qvhY,.secondary_F7qvhY,.tertiary_F7qvhY):has(.icon_F7qvhY path[d^="m13.96 5.46 4.58 4.58"]):not(.theme-dark, .theme-dark *) .icon_F7qvhY {
+    color: inherit !important;
+}
+
+:is(#app-mount, html) :is(.theme-light, .theme-light *).peopleList_wVFOQW.scrollerBase_tqapBM:not(.theme-dark, .theme-dark *),
+:is(#app-mount, html) :is(.theme-light, .theme-light *):is([role="dialog"],[aria-modal="true"]):has(.layout_cZux1n input.input_cZux1n[readonly]):not(.theme-dark, .theme-dark *) :is(.scrollerBase_tqapBM,.auto_tqapBM,.thin_tqapBM,[class*="scroller_"],[class*="inviteList_"]):not(.theme-dark, .theme-dark *),
+:is(#app-mount, html) :is(.theme-light, .theme-light *):is([role="dialog"],[aria-modal="true"]):has(.emojiButton_GTawiK):not(.theme-dark, .theme-dark *) :is(.scrollerBase_tqapBM,.auto_tqapBM,.thin_tqapBM,[class*="scroller_"]):not(.theme-dark, .theme-dark *) {
+    scrollbar-color: auto !important;
+    scrollbar-width: auto !important;
+    --scrollbar-auto-thumb: #86a9c8 !important;
+    --scrollbar-auto-track: #cbddec !important;
+    --scrollbar-thin-thumb: #86a9c8 !important;
+    --scrollbar-thin-track: #cbddec !important;
+}
+
+:is(#app-mount, html) :is(.theme-light, .theme-light *).peopleList_wVFOQW.scrollerBase_tqapBM:not(.theme-dark, .theme-dark *)::-webkit-scrollbar,
+:is(#app-mount, html) :is(.theme-light, .theme-light *).peopleList_wVFOQW.scrollerBase_tqapBM:not(.theme-dark, .theme-dark *)::-webkit-scrollbar-track,
+:is(#app-mount, html) :is(.theme-light, .theme-light *).peopleList_wVFOQW.scrollerBase_tqapBM:not(.theme-dark, .theme-dark *)::-webkit-scrollbar-track-piece,
+:is(#app-mount, html) :is(.theme-light, .theme-light *):is([role="dialog"],[aria-modal="true"]):has(.layout_cZux1n input.input_cZux1n[readonly]):not(.theme-dark, .theme-dark *) :is(.scrollerBase_tqapBM,.auto_tqapBM,.thin_tqapBM,[class*="scroller_"],[class*="inviteList_"]):not(.theme-dark, .theme-dark *)::-webkit-scrollbar,
+:is(#app-mount, html) :is(.theme-light, .theme-light *):is([role="dialog"],[aria-modal="true"]):has(.layout_cZux1n input.input_cZux1n[readonly]):not(.theme-dark, .theme-dark *) :is(.scrollerBase_tqapBM,.auto_tqapBM,.thin_tqapBM,[class*="scroller_"],[class*="inviteList_"]):not(.theme-dark, .theme-dark *)::-webkit-scrollbar-track,
+:is(#app-mount, html) :is(.theme-light, .theme-light *):is([role="dialog"],[aria-modal="true"]):has(.layout_cZux1n input.input_cZux1n[readonly]):not(.theme-dark, .theme-dark *) :is(.scrollerBase_tqapBM,.auto_tqapBM,.thin_tqapBM,[class*="scroller_"],[class*="inviteList_"]):not(.theme-dark, .theme-dark *)::-webkit-scrollbar-track-piece,
+:is(#app-mount, html) :is(.theme-light, .theme-light *):is([role="dialog"],[aria-modal="true"]):has(.emojiButton_GTawiK):not(.theme-dark, .theme-dark *) :is(.scrollerBase_tqapBM,.auto_tqapBM,.thin_tqapBM,[class*="scroller_"]):not(.theme-dark, .theme-dark *)::-webkit-scrollbar,
+:is(#app-mount, html) :is(.theme-light, .theme-light *):is([role="dialog"],[aria-modal="true"]):has(.emojiButton_GTawiK):not(.theme-dark, .theme-dark *) :is(.scrollerBase_tqapBM,.auto_tqapBM,.thin_tqapBM,[class*="scroller_"]):not(.theme-dark, .theme-dark *)::-webkit-scrollbar-track,
+:is(#app-mount, html) :is(.theme-light, .theme-light *):is([role="dialog"],[aria-modal="true"]):has(.emojiButton_GTawiK):not(.theme-dark, .theme-dark *) :is(.scrollerBase_tqapBM,.auto_tqapBM,.thin_tqapBM,[class*="scroller_"]):not(.theme-dark, .theme-dark *)::-webkit-scrollbar-track-piece {
+    background: linear-gradient(90deg,#c0d4e5,#dceaf5 48%,#c4d9ea) !important;
+    box-shadow: inset 1px 0 2px #809eb82b !important;
+}
+
+:is(#app-mount, html) :is(.theme-light, .theme-light *).peopleList_wVFOQW.scrollerBase_tqapBM:not(.theme-dark, .theme-dark *)::-webkit-scrollbar-thumb,
+:is(#app-mount, html) :is(.theme-light, .theme-light *):is([role="dialog"],[aria-modal="true"]):has(.layout_cZux1n input.input_cZux1n[readonly]):not(.theme-dark, .theme-dark *) :is(.scrollerBase_tqapBM,.auto_tqapBM,.thin_tqapBM,[class*="scroller_"],[class*="inviteList_"]):not(.theme-dark, .theme-dark *)::-webkit-scrollbar-thumb,
+:is(#app-mount, html) :is(.theme-light, .theme-light *):is([role="dialog"],[aria-modal="true"]):has(.emojiButton_GTawiK):not(.theme-dark, .theme-dark *) :is(.scrollerBase_tqapBM,.auto_tqapBM,.thin_tqapBM,[class*="scroller_"]):not(.theme-dark, .theme-dark *)::-webkit-scrollbar-thumb {
+    background: linear-gradient(90deg,#c8dff0,#9fbfda 47%,#769ab9) !important;
+    box-shadow: inset 0 0 0 1px #7597b7,inset 1px 1px 2px #ffffff99 !important;
+}
+
+:is(#app-mount, html) :is(.theme-light, .theme-light *).peopleList_wVFOQW.scrollerBase_tqapBM:not(.theme-dark, .theme-dark *)::-webkit-scrollbar-thumb:hover,
+:is(#app-mount, html) :is(.theme-light, .theme-light *):is([role="dialog"],[aria-modal="true"]):has(.layout_cZux1n input.input_cZux1n[readonly]):not(.theme-dark, .theme-dark *) :is(.scrollerBase_tqapBM,.auto_tqapBM,.thin_tqapBM,[class*="scroller_"],[class*="inviteList_"]):not(.theme-dark, .theme-dark *)::-webkit-scrollbar-thumb:hover,
+:is(#app-mount, html) :is(.theme-light, .theme-light *):is([role="dialog"],[aria-modal="true"]):has(.emojiButton_GTawiK):not(.theme-dark, .theme-dark *) :is(.scrollerBase_tqapBM,.auto_tqapBM,.thin_tqapBM,[class*="scroller_"]):not(.theme-dark, .theme-dark *)::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(90deg,#e1f4ff,#a4d5fb 48%,#5899ce) !important;
+    box-shadow: inset 0 0 0 1px #619ace,inset 1px 1px 2px #ffffffbb !important;
+}
+
+:is(#app-mount, html) :is(.theme-light, .theme-light *).peopleList_wVFOQW.scrollerBase_tqapBM:not(.theme-dark, .theme-dark *)::-webkit-scrollbar-thumb:active,
+:is(#app-mount, html) :is(.theme-light, .theme-light *):is([role="dialog"],[aria-modal="true"]):has(.layout_cZux1n input.input_cZux1n[readonly]):not(.theme-dark, .theme-dark *) :is(.scrollerBase_tqapBM,.auto_tqapBM,.thin_tqapBM,[class*="scroller_"],[class*="inviteList_"]):not(.theme-dark, .theme-dark *)::-webkit-scrollbar-thumb:active,
+:is(#app-mount, html) :is(.theme-light, .theme-light *):is([role="dialog"],[aria-modal="true"]):has(.emojiButton_GTawiK):not(.theme-dark, .theme-dark *) :is(.scrollerBase_tqapBM,.auto_tqapBM,.thin_tqapBM,[class*="scroller_"]):not(.theme-dark, .theme-dark *)::-webkit-scrollbar-thumb:active {
+    background: linear-gradient(90deg,#5488b7,#7aafd8 48%,#a2c9e8) !important;
+    box-shadow: inset 0 0 0 1px #5689b4,inset 0 1px 3px #355e8533 !important;
+}
+
+/* AeroCord v1.0.21 test — friend action states, scrollbar and green Add Friend */
+
+:is(#app-mount, html) :is(.theme-light, .theme-light *).peopleList_wVFOQW.scrollerBase_tqapBM:not(.theme-dark, .theme-dark *) .peopleListItem_y75PxA[role="listitem"]:not(.theme-dark, .theme-dark *) {
+    background: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+}
+
+:is(#app-mount, html) :is(.theme-light, .theme-light *).peopleList_wVFOQW.scrollerBase_tqapBM:not(.theme-dark, .theme-dark *) .peopleListItem_y75PxA[role="listitem"]:not(.theme-dark, .theme-dark *) > .rowButton_y75PxA,
+:is(#app-mount, html) :is(.theme-light, .theme-light *).peopleList_wVFOQW.scrollerBase_tqapBM:not(.theme-dark, .theme-dark *) .peopleListItem_y75PxA[role="listitem"]:not(.theme-dark, .theme-dark *) > .rowContent_y75PxA,
+:is(#app-mount, html) :is(.theme-light, .theme-light *).peopleList_wVFOQW.scrollerBase_tqapBM:not(.theme-dark, .theme-dark *) .peopleListItem_y75PxA[role="listitem"]:not(.theme-dark, .theme-dark *) > .rowButton_y75PxA:is(:hover,:active,:focus,:is([aria-expanded="true"],[aria-selected="true"],[data-state="open"],[data-state="selected"],[data-selected="true"],[data-selected=""],[class*="selected_"],[class*="active_"],[class*="focused_"])),
+:is(#app-mount, html) :is(.theme-light, .theme-light *).peopleList_wVFOQW.scrollerBase_tqapBM:not(.theme-dark, .theme-dark *) .peopleListItem_y75PxA[role="listitem"]:not(.theme-dark, .theme-dark *) > .rowContent_y75PxA:is(:hover,:active,:focus-within) {
+    background: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+}
+
+:is(#app-mount, html) :is(.theme-light, .theme-light *).peopleList_wVFOQW.scrollerBase_tqapBM:not(.theme-dark, .theme-dark *) .peopleListItem_y75PxA[role="listitem"]:not(.theme-dark, .theme-dark *):is(:hover,:focus-within),
+:is(#app-mount, html) :is(.theme-light, .theme-light *).peopleList_wVFOQW.scrollerBase_tqapBM:not(.theme-dark, .theme-dark *) .peopleListItem_y75PxA[role="listitem"]:not(.theme-dark, .theme-dark *):is([aria-expanded="true"],[aria-selected="true"],[data-state="open"],[data-state="selected"],[data-selected="true"],[data-selected=""],[class*="selected_"],[class*="active_"],[class*="focused_"]),
+:is(#app-mount, html) :is(.theme-light, .theme-light *).peopleList_wVFOQW.scrollerBase_tqapBM:not(.theme-dark, .theme-dark *) .peopleListItem_y75PxA[role="listitem"]:not(.theme-dark, .theme-dark *):has(> .rowButton_y75PxA:is([aria-expanded="true"],[aria-selected="true"],[data-state="open"],[data-state="selected"],[data-selected="true"],[data-selected=""],[class*="selected_"],[class*="active_"],[class*="focused_"])),
+:is(#app-mount, html) :is(.theme-light, .theme-light *).peopleList_wVFOQW.scrollerBase_tqapBM:not(.theme-dark, .theme-dark *) .peopleListItem_y75PxA[role="listitem"]:not(.theme-dark, .theme-dark *):has(.actionButton_5GqXgh:is([aria-expanded="true"],[aria-selected="true"],[data-state="open"],[data-state="selected"],[data-selected="true"],[data-selected=""],[class*="selected_"],[class*="active_"],[class*="focused_"])) {
+    background: linear-gradient(180deg, #f5fbff, #c4e3fc) !important;
+    border-color: #8ab9df !important;
+    box-shadow: inset 0 0 0 1px #8ab9df, inset 0 0 0 2px #ffffffbb !important;
+}
+
+:is(#app-mount, html) :is(.theme-light, .theme-light *).peopleList_wVFOQW.scrollerBase_tqapBM:not(.theme-dark, .theme-dark *) .peopleListItem_y75PxA[role="listitem"]:not(.theme-dark, .theme-dark *):has(> .rowButton_y75PxA:is(:active,[data-pressed="true"],[data-pressed=""])):not(:has(.actionButton_5GqXgh:is(:active,[data-pressed="true"],[data-pressed=""]),.actionButton_5GqXgh:is([aria-expanded="true"],[aria-selected="true"],[data-state="open"],[data-state="selected"],[data-selected="true"],[data-selected=""],[class*="selected_"],[class*="active_"],[class*="focused_"]))) {
+    background: linear-gradient(180deg, #9ec5e7, #e1f1ff) !important;
+    border-color: #569de5 !important;
+    box-shadow: inset 0 0 0 1px #569de5, inset 0 0 0 2px #ffffffbb !important;
+}
+
+:is(#app-mount, html) :is(.theme-light, .theme-light *).peopleList_wVFOQW.scrollerBase_tqapBM:not(.theme-dark, .theme-dark *) .peopleListItem_y75PxA[role="listitem"]:not(.theme-dark, .theme-dark *):has(.actionButton_5GqXgh:is(:hover,:active,:focus,[data-pressed="true"],[data-pressed=""],:is([aria-expanded="true"],[aria-selected="true"],[data-state="open"],[data-state="selected"],[data-selected="true"],[data-selected=""],[class*="selected_"],[class*="active_"],[class*="focused_"]))),
+:is(#app-mount, html) :is(.theme-light, .theme-light *).peopleList_wVFOQW.scrollerBase_tqapBM:not(.theme-dark, .theme-dark *) .peopleListItem_y75PxA[role="listitem"]:not(.theme-dark, .theme-dark *):is(:active,:focus-within):has(.actionButton_5GqXgh:is(:active,:focus,:is([aria-expanded="true"],[aria-selected="true"],[data-state="open"],[data-state="selected"],[data-selected="true"],[data-selected=""],[class*="selected_"],[class*="active_"],[class*="focused_"]))) {
+    background: linear-gradient(180deg, #f5fbff, #c4e3fc) !important;
+    border-color: #8ab9df !important;
+    box-shadow: inset 0 0 0 1px #8ab9df, inset 0 0 0 2px #ffffffbb !important;
+}
+
+:is(#app-mount, html) :is(.theme-light, .theme-light *).peopleList_wVFOQW.scrollerBase_tqapBM:not(.theme-dark, .theme-dark *) .peopleListItem_y75PxA[role="listitem"]:not(.theme-dark, .theme-dark *):has(.actionButton_5GqXgh:is([aria-expanded="true"],[aria-selected="true"],[data-state="open"],[data-state="selected"],[data-selected="true"],[data-selected=""],[class*="selected_"],[class*="active_"],[class*="focused_"])) .actionButton_5GqXgh:is([aria-expanded="true"],[aria-selected="true"],[data-state="open"],[data-state="selected"],[data-selected="true"],[data-selected=""],[class*="selected_"],[class*="active_"],[class*="focused_"]) {
+    background: linear-gradient(180deg,#e5f3ff,#a9d2f3) !important;
+    border-color: #569de5 !important;
+    box-shadow: inset 0 0 0 1px #569de5, inset 0 0 0 2px #ffffffbb !important;
+    color: #263d54 !important;
+}
+
+:is(#app-mount, html) :is(.theme-light, .theme-light *).peopleList_wVFOQW.scrollerBase_tqapBM.auto_tqapBM:not(.theme-dark, .theme-dark *) {
+    scrollbar-color: auto !important;
+    scrollbar-width: auto !important;
+}
+
+html.theme-light #app-mount .peopleList_wVFOQW.scrollerBase_tqapBM.auto_tqapBM:not(.theme-dark, .theme-dark *)::-webkit-scrollbar-thumb,
+#app-mount.theme-light .peopleList_wVFOQW.scrollerBase_tqapBM.auto_tqapBM:not(.theme-dark, .theme-dark *)::-webkit-scrollbar-thumb,
+#app-mount .theme-light .peopleList_wVFOQW.scrollerBase_tqapBM.auto_tqapBM:not(.theme-dark, .theme-dark *)::-webkit-scrollbar-thumb,
+.theme-light #app-mount .peopleList_wVFOQW.scrollerBase_tqapBM.auto_tqapBM:not(.theme-dark, .theme-dark *)::-webkit-scrollbar-thumb {
+    background: linear-gradient(90deg,#c8dff0,#9fbfda 47%,#769ab9) !important;
+    background-color: #9fbfda !important;
+    box-shadow: inset 0 0 0 1px #7597b7, inset 1px 1px 2px #ffffff99 !important;
+}
+
+html.theme-light #app-mount .peopleList_wVFOQW.scrollerBase_tqapBM.auto_tqapBM:not(.theme-dark, .theme-dark *)::-webkit-scrollbar-thumb:hover,
+#app-mount.theme-light .peopleList_wVFOQW.scrollerBase_tqapBM.auto_tqapBM:not(.theme-dark, .theme-dark *)::-webkit-scrollbar-thumb:hover,
+#app-mount .theme-light .peopleList_wVFOQW.scrollerBase_tqapBM.auto_tqapBM:not(.theme-dark, .theme-dark *)::-webkit-scrollbar-thumb:hover,
+.theme-light #app-mount .peopleList_wVFOQW.scrollerBase_tqapBM.auto_tqapBM:not(.theme-dark, .theme-dark *)::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(90deg,#effcff,#92d9ff 45%,#328bd2) !important;
+    background-color: #92d9ff !important;
+    box-shadow: inset 0 0 0 1px #438cc9, inset 1px 1px 2px #ffffff99 !important;
+}
+
+html.theme-light #app-mount .peopleList_wVFOQW.scrollerBase_tqapBM.auto_tqapBM:not(.theme-dark, .theme-dark *)::-webkit-scrollbar-thumb:active,
+#app-mount.theme-light .peopleList_wVFOQW.scrollerBase_tqapBM.auto_tqapBM:not(.theme-dark, .theme-dark *)::-webkit-scrollbar-thumb:active,
+#app-mount .theme-light .peopleList_wVFOQW.scrollerBase_tqapBM.auto_tqapBM:not(.theme-dark, .theme-dark *)::-webkit-scrollbar-thumb:active,
+.theme-light #app-mount .peopleList_wVFOQW.scrollerBase_tqapBM.auto_tqapBM:not(.theme-dark, .theme-dark *)::-webkit-scrollbar-thumb:active {
+    background: linear-gradient(90deg,#236ea9,#56a5e0 47%,#91c9ef) !important;
+    background-color: #56a5e0 !important;
+    box-shadow: inset 0 0 0 1px #236ea9, inset 1px 1px 2px #ffffff99 !important;
+}
+
+:is(#app-mount, html) :is(.theme-light, .theme-light *).topPill_6zZYhF:not(.theme-dark, .theme-dark *) .item_6zZYhF:is(.addFriend_zrUwGA,[aria-label="Add Friend"]):not(.theme-dark, .theme-dark *) {
+    background: linear-gradient(180deg,#d5ff9b 0%,#8cdd55 46%,#3a9c24 51%,#58b735 100%) !important;
+    border-color: #4b912c !important;
+    box-shadow: inset 0 0 0 1px #4b912c, inset 0 0 0 2px #ffffff99, 0 1px 2px #38791f33 !important;
+    color: #183d0c !important;
+    text-shadow: 0 1px 0 #ffffff66 !important;
+}
+
+:is(#app-mount, html) :is(.theme-light, .theme-light *).topPill_6zZYhF:not(.theme-dark, .theme-dark *) .item_6zZYhF:is(.addFriend_zrUwGA,[aria-label="Add Friend"]):not(.theme-dark, .theme-dark *):is(:hover,[data-hovered="true"],[data-hovered=""]) {
+    background: linear-gradient(180deg,#e7ffbd 0%,#a7f078 46%,#49b82c 51%,#72d644 100%) !important;
+    border-color: #59aa30 !important;
+    box-shadow: inset 0 0 0 1px #59aa30, inset 0 0 0 2px #ffffff99, 0 1px 2px #38791f33 !important;
+    color: #183d0c !important;
+    text-shadow: 0 1px 0 #ffffff66 !important;
+}
+
+:is(#app-mount, html) :is(.theme-light, .theme-light *).topPill_6zZYhF:not(.theme-dark, .theme-dark *) .item_6zZYhF:is(.addFriend_zrUwGA,[aria-label="Add Friend"]):not(.theme-dark, .theme-dark *):is(.selected_6zZYhF,[aria-selected="true"]) {
+    background: linear-gradient(180deg,#d5ff9b 0%,#81d449 46%,#328c21 51%,#57b335 100%) !important;
+    border-color: #378421 !important;
+    box-shadow: inset 0 0 0 1px #378421, inset 0 0 0 2px #ffffff99, 0 1px 2px #38791f33 !important;
+    color: #183d0c !important;
+    text-shadow: 0 1px 0 #ffffff66 !important;
+}
+
+:is(#app-mount, html) :is(.theme-light, .theme-light *).topPill_6zZYhF:not(.theme-dark, .theme-dark *) .item_6zZYhF:is(.addFriend_zrUwGA,[aria-label="Add Friend"]):not(.theme-dark, .theme-dark *):is(:active,[data-pressed="true"],[data-pressed=""]) {
+    background: linear-gradient(180deg,#328b24 0%,#5fbc39 52%,#a1e86c 100%) !important;
+    border-color: #367d23 !important;
+    box-shadow: inset 0 0 0 1px #367d23, inset 0 0 0 2px #ffffff99, 0 1px 2px #38791f33 !important;
+    color: #183d0c !important;
+    text-shadow: 0 1px 0 #ffffff66 !important;
+}
+
+:is(#app-mount, html) :is(.theme-light, .theme-light *).topPill_6zZYhF:not(.theme-dark, .theme-dark *) .item_6zZYhF:is(.addFriend_zrUwGA,[aria-label="Add Friend"]):not(.theme-dark, .theme-dark *) .itemText_6zZYhF {
+    color: #183d0c !important;
+    text-shadow: 0 1px 0 #ffffff66 !important;
+}
+
+/* AeroCord v1.0.22 — Channel header gradient cleanup */
+:is(#app-mount, html)
+section[aria-label="Channel header"].container_ybUK7Z
+:is(.theme-light, .theme-light *).children_ybUK7Z:not(.theme-dark, .theme-dark *)::after {
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+
+/* AeroCord v1.0.23 — Default profile backgrounds (light mode) */
+/* Do not override Discord's custom profile themes or banner images/colours. */
+:is(#app-mount, html)
+:is(.theme-light, .theme-light *):is(.profileBody_s3DB6Y, .scrollerFade_S_xUx6:has(.body_A7qlid)):not(.theme-dark, .theme-dark *, .custom-user-profile-theme, .custom-user-profile-theme *):not([style*="--profile-gradient-primary"], [style*="--profile-gradient-primary"] *, [style*="--profile-gradient-secondary"], [style*="--profile-gradient-secondary"] *) {
+    background: linear-gradient(180deg, #edf5fc 0%, #d3e2f0 100%) !important;
+    background-color: #d3e2f0 !important;
+}
+
+/* Blend the full-profile header/body seam, when they share a container. */
+:is(#app-mount, html)
+:is(.theme-light, .theme-light *):has(> .profileHeader_s3DB6Y):has(> .profileBody_s3DB6Y):not(.theme-dark, .theme-dark *, .custom-user-profile-theme, .custom-user-profile-theme *):not([style*="--profile-gradient-primary"], [style*="--profile-gradient-primary"] *, [style*="--profile-gradient-secondary"], [style*="--profile-gradient-secondary"] *) {
+    background: linear-gradient(180deg, #edf5fc 0%, #d3e2f0 100%) !important;
+    background-color: #d3e2f0 !important;
+}
+
+/* If the shared container is styled, use its background rather than restart the gradient. */
+:is(#app-mount, html)
+:is(.theme-light, .theme-light *):has(> .profileHeader_s3DB6Y):has(> .profileBody_s3DB6Y):not(.theme-dark, .theme-dark *, .custom-user-profile-theme, .custom-user-profile-theme *):not([style*="--profile-gradient-primary"], [style*="--profile-gradient-primary"] *, [style*="--profile-gradient-secondary"], [style*="--profile-gradient-secondary"] *)
+> .profileBody_s3DB6Y:not(.theme-dark, .theme-dark *, .custom-user-profile-theme, .custom-user-profile-theme *):not([style*="--profile-gradient-primary"], [style*="--profile-gradient-primary"] *, [style*="--profile-gradient-secondary"], [style*="--profile-gradient-secondary"] *) {
+    background: transparent !important;
+}
+
+/* AeroCord v1.0.24 — Default full-profile background */
+
+:is(#app-mount, html)
+.outer_P1YEjQ.profileContentOuter_s3DB6Y.theme-light:not(.custom-user-profile-theme, .theme-dark *) main.profile_s3DB6Y {
+    background: linear-gradient(180deg, #edf5fc 0%, #d3e2f0 100%) !important;
+}
+
+:is(#app-mount, html)
+.outer_P1YEjQ.profileContentOuter_s3DB6Y.theme-light:not(.custom-user-profile-theme, .theme-dark *) main.profile_s3DB6Y::before {
+    background: none !important;
+}
+
+:is(#app-mount, html)
+.outer_P1YEjQ.profileContentOuter_s3DB6Y.theme-light:not(.custom-user-profile-theme, .theme-dark *) .profileBody_s3DB6Y {
+    background: transparent !important;
+}
+
+
+/* AeroCord v1.0.25 — Share Profile optional message */
+
+:is(#app-mount, html)
+:is(.theme-light, .theme-light *).messageInput_yLOKc6.scrollableContainer_2x8-Qn:not(.theme-dark, .theme-dark *) {
+    background: linear-gradient(180deg, #e8f0f8, #ffffff) !important;
+    border-color: #8da6bf !important;
+    color: #263d54 !important;
+    box-shadow: inset 0 1px 3px #00000018,
+                inset 0 0 0 1px #ffffffcc !important;
+}
+
+:is(#app-mount, html)
+:is(.theme-light, .theme-light *).messageInput_yLOKc6:not(.theme-dark, .theme-dark *)
+:is(.inner_2x8-Qn, .textArea_2x8-Qn, [data-slate-editor]) {
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+:is(#app-mount, html)
+:is(.theme-light, .theme-light *).messageInput_yLOKc6:not(.theme-dark, .theme-dark *)
+[data-slate-editor] {
+    color: #263d54 !important;
+}
+
+:is(#app-mount, html)
+:is(.theme-light, .theme-light *).messageInput_yLOKc6:not(.theme-dark, .theme-dark *)
+[data-slate-placeholder] {
+    color: #63778a !important;
+    opacity: 1 !important;
+}
+
+:is(#app-mount, html)
+:is(.theme-light, .theme-light *).messageInput_yLOKc6.scrollableContainer_2x8-Qn:not(.theme-dark, .theme-dark *):focus-within {
+    border-color: #409cff !important;
+    box-shadow: inset 0 0 0 1px #ffffffcc,
+                0 0 4px #409cff66 !important;
+}
+
+
+/* AeroCord v1.0.26 — Compact profile and Add to DM recipient picker */
+
+:is(#app-mount, html) :is(.theme-light, .theme-light *).body_A7qlid:not(.theme-dark, .theme-dark *):not(.custom-user-profile-theme, .custom-user-profile-theme *, .user-profile-modal-v2 *, [style*="--profile-gradient-primary"], [style*="--profile-gradient-primary"] *) {
+    background: linear-gradient(180deg,#f9fcff,#d3e2f0) !important;
+    border-color: #9aafc3 !important;
+    box-shadow: inset 0 0 0 1px #ffffffbb, 0 1px 3px #00000018 !important;
+}
+
+:is(#app-mount, html) :is(.theme-light, .theme-light *):is([role="dialog"], [aria-modal="true"], .root__KoJTP):has(.bodyList_dvN-MP .friendWrapper_45OTue):not(.theme-dark, .theme-dark *) .wrapper_UcGqzv.container_0PLWhS:has(input[role="combobox"]):not(.theme-dark, .theme-dark *),
+:is(#app-mount, html) :is(.theme-light, .theme-light *).wrapper_UcGqzv.container_0PLWhS:has(.tagList_6v0VwV[aria-label="To:"]):has(input[role="combobox"]):not(.theme-dark, .theme-dark *) {
+    background: linear-gradient(180deg,#e8f0f8,#ffffff) !important;
+    border-color: #8da6bf !important;
+    box-shadow: inset 0 1px 3px #00000018, inset 0 0 0 1px #ffffffcc !important;
+    color: #263d54 !important;
+}
+
+:is(#app-mount, html) :is(.theme-light, .theme-light *):is([role="dialog"], [aria-modal="true"], .root__KoJTP):has(.bodyList_dvN-MP .friendWrapper_45OTue):not(.theme-dark, .theme-dark *) .wrapper_UcGqzv.container_0PLWhS:has(input[role="combobox"]):not(.theme-dark, .theme-dark *):focus-within,
+:is(#app-mount, html) :is(.theme-light, .theme-light *).wrapper_UcGqzv.container_0PLWhS:has(.tagList_6v0VwV[aria-label="To:"]):has(input[role="combobox"]):not(.theme-dark, .theme-dark *):focus-within {
+    border-color: #409cff !important;
+    box-shadow: inset 0 0 0 1px #ffffffcc, 0 0 4px #409cff66 !important;
+}
+
+:is(#app-mount, html) :is(.theme-light, .theme-light *):is([role="dialog"], [aria-modal="true"], .root__KoJTP):has(.bodyList_dvN-MP .friendWrapper_45OTue):not(.theme-dark, .theme-dark *) .wrapper_UcGqzv.container_0PLWhS:has(input[role="combobox"]):not(.theme-dark, .theme-dark *) input.input_0PLWhS,
+:is(#app-mount, html) :is(.theme-light, .theme-light *).wrapper_UcGqzv.container_0PLWhS:has(.tagList_6v0VwV[aria-label="To:"]):has(input[role="combobox"]):not(.theme-dark, .theme-dark *) input.input_0PLWhS {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    color: #263d54 !important;
+}
+
+:is(#app-mount, html) :is(.theme-light, .theme-light *):is([role="dialog"], [aria-modal="true"], .root__KoJTP):has(.bodyList_dvN-MP .friendWrapper_45OTue):not(.theme-dark, .theme-dark *) .wrapper_UcGqzv.container_0PLWhS:has(input[role="combobox"]):not(.theme-dark, .theme-dark *) input.input_0PLWhS::placeholder,
+:is(#app-mount, html) :is(.theme-light, .theme-light *).wrapper_UcGqzv.container_0PLWhS:has(.tagList_6v0VwV[aria-label="To:"]):has(input[role="combobox"]):not(.theme-dark, .theme-dark *) input.input_0PLWhS::placeholder {
+    color: #63778a !important;
+    opacity: 1 !important;
+}
+
+:is(#app-mount, html) :is(.theme-light, .theme-light *):is([role="dialog"], [aria-modal="true"], .root__KoJTP):has(.bodyList_dvN-MP .friendWrapper_45OTue):not(.theme-dark, .theme-dark *) .wrapper_UcGqzv.container_0PLWhS:has(input[role="combobox"]):not(.theme-dark, .theme-dark *) .tag_6v0VwV,
+:is(#app-mount, html) :is(.theme-light, .theme-light *).wrapper_UcGqzv.container_0PLWhS:has(.tagList_6v0VwV[aria-label="To:"]):has(input[role="combobox"]):not(.theme-dark, .theme-dark *) .tag_6v0VwV {
+    background: linear-gradient(180deg,#f9fcff,#d3e2f0) !important;
+    border-color: #8da6bf !important;
+    color: #263d54 !important;
+    box-shadow: inset 0 0 0 1px #ffffffbb !important;
+}
+
+:is(#app-mount, html) :is(.theme-light, .theme-light *):is([role="dialog"], [aria-modal="true"], .root__KoJTP):has(.bodyList_dvN-MP .friendWrapper_45OTue):not(.theme-dark, .theme-dark *) .wrapper_UcGqzv.container_0PLWhS:has(input[role="combobox"]):not(.theme-dark, .theme-dark *) .tag_6v0VwV:is(:hover,:focus-within,[data-hovered="true"]),
+:is(#app-mount, html) :is(.theme-light, .theme-light *).wrapper_UcGqzv.container_0PLWhS:has(.tagList_6v0VwV[aria-label="To:"]):has(input[role="combobox"]):not(.theme-dark, .theme-dark *) .tag_6v0VwV:is(:hover,:focus-within,[data-hovered="true"]) {
+    background: linear-gradient(180deg,#f5fbff,#c4e3fc) !important;
+    border-color: #8ab9df !important;
+}
+
+:is(#app-mount, html) :is(.theme-light, .theme-light *):is([role="dialog"], [aria-modal="true"], .root__KoJTP):has(.bodyList_dvN-MP .friendWrapper_45OTue):not(.theme-dark, .theme-dark *) .wrapper_UcGqzv.container_0PLWhS:has(input[role="combobox"]):not(.theme-dark, .theme-dark *) .tag_6v0VwV button[slot="remove"]:is(:hover,:focus-visible),
+:is(#app-mount, html) :is(.theme-light, .theme-light *).wrapper_UcGqzv.container_0PLWhS:has(.tagList_6v0VwV[aria-label="To:"]):has(input[role="combobox"]):not(.theme-dark, .theme-dark *) .tag_6v0VwV button[slot="remove"]:is(:hover,:focus-visible) {
+    background: #c4e3fc !important;
+    color: #263d54 !important;
+}
+
+:is(#app-mount, html) :is(.theme-light, .theme-light *):is([role="dialog"], [aria-modal="true"], .root__KoJTP):has(.bodyList_dvN-MP .friendWrapper_45OTue):not(.theme-dark, .theme-dark *) .wrapper_UcGqzv.container_0PLWhS:has(input[role="combobox"]):not(.theme-dark, .theme-dark *) .tag_6v0VwV button[slot="remove"]:active,
+:is(#app-mount, html) :is(.theme-light, .theme-light *).wrapper_UcGqzv.container_0PLWhS:has(.tagList_6v0VwV[aria-label="To:"]):has(input[role="combobox"]):not(.theme-dark, .theme-dark *) .tag_6v0VwV button[slot="remove"]:active {
+    background: #a9d2f3 !important;
+}
+
+:is(#app-mount, html) :is(.theme-light, .theme-light *).bodyList_dvN-MP.scrollerBase_tqapBM:not(.theme-dark, .theme-dark *) .friendWrapper_45OTue[role="checkbox"] > .friend_45OTue {
+    background: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+}
+
+:is(#app-mount, html) :is(.theme-light, .theme-light *).bodyList_dvN-MP.scrollerBase_tqapBM:not(.theme-dark, .theme-dark *) .friendWrapper_45OTue[role="checkbox"]:not([aria-disabled="true"]):is(:hover,:focus-visible) > .friend_45OTue,
+:is(#app-mount, html) :is(.theme-light, .theme-light *).bodyList_dvN-MP.scrollerBase_tqapBM:not(.theme-dark, .theme-dark *) .friendWrapper_45OTue[role="checkbox"] > .friend_45OTue.friendSelected_45OTue {
+    background: linear-gradient(180deg,#f5fbff,#c4e3fc) !important;
+    border-color: #8ab9df !important;
+    box-shadow: inset 0 0 0 1px #8ab9df, inset 0 0 0 2px #ffffffaa !important;
+}
+
+:is(#app-mount, html) :is(.theme-light, .theme-light *).bodyList_dvN-MP.scrollerBase_tqapBM:not(.theme-dark, .theme-dark *) .friendWrapper_45OTue[role="checkbox"][aria-checked="true"] > .friend_45OTue {
+    background: linear-gradient(180deg,#e5f3ff,#a9d2f3) !important;
+    border-color: #569de5 !important;
+    box-shadow: inset 0 0 0 1px #569de5, inset 0 0 0 2px #ffffffaa !important;
+}
+
+:is(#app-mount, html) :is(.theme-light, .theme-light *).bodyList_dvN-MP.scrollerBase_tqapBM:not(.theme-dark, .theme-dark *) .friendWrapper_45OTue[role="checkbox"][aria-checked="true"]:not([aria-disabled="true"]):is(:hover,:focus-visible) > .friend_45OTue {
+    background: linear-gradient(180deg,#eaf7ff,#9ecdf3) !important;
+}
+
+:is(#app-mount, html) :is(.theme-light, .theme-light *).bodyList_dvN-MP.scrollerBase_tqapBM:not(.theme-dark, .theme-dark *) .friendWrapper_45OTue[role="checkbox"]:not([aria-disabled="true"]):active > .friend_45OTue {
+    background: linear-gradient(180deg,#9ec5e7,#e1f1ff) !important;
+    border-color: #569de5 !important;
+}
+
+:is(#app-mount, html) :is(.theme-light, .theme-light *).bodyList_dvN-MP.scrollerBase_tqapBM:not(.theme-dark, .theme-dark *) .friendWrapper_45OTue[role="checkbox"] .checkboxIndicator_vTUVyc {
+    background: linear-gradient(180deg,#e8f0f8,#ffffff) !important;
+    border-color: #8da6bf !important;
+    box-shadow: inset 0 0 0 1px #ffffffcc !important;
+    color: #375873 !important;
+}
+
+:is(#app-mount, html) :is(.theme-light, .theme-light *).bodyList_dvN-MP.scrollerBase_tqapBM:not(.theme-dark, .theme-dark *) .friendWrapper_45OTue[role="checkbox"]:not([aria-disabled="true"]):is(:hover,:focus-visible) .checkboxIndicator_vTUVyc {
+    background: linear-gradient(180deg,#f5fbff,#c4e3fc) !important;
+    border-color: #569de5 !important;
+}
+
+:is(#app-mount, html) :is(.theme-light, .theme-light *).bodyList_dvN-MP.scrollerBase_tqapBM:not(.theme-dark, .theme-dark *) .friendWrapper_45OTue[role="checkbox"][aria-checked="true"] .checkboxIndicator_vTUVyc,
+:is(#app-mount, html) :is(.theme-light, .theme-light *).bodyList_dvN-MP.scrollerBase_tqapBM:not(.theme-dark, .theme-dark *) .friendWrapper_45OTue[role="checkbox"] .checkboxOption_vTUVyc[data-selected="true"] .checkboxIndicator_vTUVyc {
+    background: linear-gradient(180deg,#e5f3ff,#83bcea) !important;
+    border-color: #4689c1 !important;
+    color: #234f78 !important;
+    box-shadow: inset 0 0 0 1px #ffffffbb !important;
+}
+
+:is(#app-mount, html) :is(.theme-light, .theme-light *).bodyList_dvN-MP.scrollerBase_tqapBM:not(.theme-dark, .theme-dark *) .friendWrapper_45OTue[role="checkbox"] .checkboxIndicator_vTUVyc :is(.checkmark_vTUVyc,.checkStroke_vTUVyc) {
+    color: #234f78 !important;
+}
+
+:is(#app-mount, html) :is(.theme-light, .theme-light *).bodyList_dvN-MP.scrollerBase_tqapBM:not(.theme-dark, .theme-dark *) .friendWrapper_45OTue[role="checkbox"]:not([aria-disabled="true"]):active .checkboxIndicator_vTUVyc {
+    background: linear-gradient(180deg,#9ec5e7,#e1f1ff) !important;
+    border-color: #569de5 !important;
+}
+
+:is(#app-mount, html) :is(.theme-light, .theme-light *).bodyList_dvN-MP.scrollerBase_tqapBM:not(.theme-dark, .theme-dark *):has(.friendWrapper_45OTue) {
+    scrollbar-color: auto !important;
+    scrollbar-width: auto !important;
+}
+
+:is(#app-mount, html) :is(.theme-light, .theme-light *).bodyList_dvN-MP.scrollerBase_tqapBM:not(.theme-dark, .theme-dark *):has(.friendWrapper_45OTue)::-webkit-scrollbar-track {
+    background: #cbddec !important;
+    box-shadow: inset 0 0 0 1px #a5bcd1 !important;
+}
+
+:is(#app-mount, html) :is(.theme-light, .theme-light *).bodyList_dvN-MP.scrollerBase_tqapBM:not(.theme-dark, .theme-dark *):has(.friendWrapper_45OTue)::-webkit-scrollbar-thumb {
+    background: linear-gradient(90deg,#c8dff0,#9fbfda 47%,#769ab9) !important;
+    background-color: #9fbfda !important;
+    box-shadow: inset 0 0 0 1px #7597b7, inset 1px 1px 2px #ffffff99 !important;
+}
+
+:is(#app-mount, html) :is(.theme-light, .theme-light *).bodyList_dvN-MP.scrollerBase_tqapBM:not(.theme-dark, .theme-dark *):has(.friendWrapper_45OTue)::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(90deg,#effcff,#92d9ff 45%,#328bd2) !important;
+    background-color: #92d9ff !important;
+    box-shadow: inset 0 0 0 1px #438cc9, inset 1px 1px 2px #ffffff99 !important;
+}
+
+:is(#app-mount, html) :is(.theme-light, .theme-light *).bodyList_dvN-MP.scrollerBase_tqapBM:not(.theme-dark, .theme-dark *):has(.friendWrapper_45OTue)::-webkit-scrollbar-thumb:active {
+    background: linear-gradient(90deg,#236ea9,#56a5e0 47%,#91c9ef) !important;
+    background-color: #56a5e0 !important;
+    box-shadow: inset 0 0 0 1px #236ea9, inset 1px 1px 2px #ffffff99 !important;
+}
+
+/* AeroCord v1.0.27 — compact profile card, recipient checkmark and scrollbar */
+/* Compact information cards use Aero colors even on custom profiles; outer theme and banner are untouched. */
+html.theme-light #app-mount .outer_P1YEjQ .body_A7qlid:not(.theme-dark, .theme-dark *, .user-profile-modal-v2 *),
+#app-mount .theme-light.outer_P1YEjQ .body_A7qlid:not(.theme-dark, .theme-dark *, .user-profile-modal-v2 *),
+#app-mount.theme-light .outer_P1YEjQ .body_A7qlid:not(.theme-dark, .theme-dark *, .user-profile-modal-v2 *),
+:is(#app-mount, html) :is(.theme-light, .theme-light *).body_A7qlid.body_A7qlid:not(.theme-dark, .theme-dark *, .user-profile-modal-v2 *) {
+    background: linear-gradient(180deg,#f9fcff,#d3e2f0) !important;
+    border-color: #9aafc3 !important;
+    box-shadow: inset 0 0 0 1px #ffffffbb, 0 1px 3px #00000018 !important;
+}
+
+:is(#app-mount, html) :is(.theme-light, .theme-light *).bodyList_dvN-MP.scrollerBase_tqapBM.auto_tqapBM:not(.theme-dark, .theme-dark *) .friendWrapper_45OTue[role="checkbox"] .checkboxIndicator_vTUVyc {
+    position: relative !important;
+}
+
+:is(#app-mount, html) :is(.theme-light, .theme-light *).bodyList_dvN-MP.scrollerBase_tqapBM.auto_tqapBM:not(.theme-dark, .theme-dark *) .friendWrapper_45OTue[role="checkbox"] .checkboxIndicator_vTUVyc :is(.checkmark_vTUVyc, .checkStroke_vTUVyc) {
+    visibility: hidden !important;
+}
+
+:is(#app-mount, html) :is(.theme-light, .theme-light *).bodyList_dvN-MP.scrollerBase_tqapBM.auto_tqapBM:not(.theme-dark, .theme-dark *) .friendWrapper_45OTue[role="checkbox"] .checkboxIndicator_vTUVyc::after {
+    content: none !important;
+}
+
+:is(#app-mount, html) :is(.theme-light, .theme-light *).bodyList_dvN-MP.scrollerBase_tqapBM.auto_tqapBM:not(.theme-dark, .theme-dark *) .friendWrapper_45OTue[role="checkbox"][aria-checked="true"] .checkboxIndicator_vTUVyc::after {
+    content: "" !important;
+    display: block !important;
+    position: absolute !important;
+    left: 50% !important;
+    top: 45% !important;
+    width: 5px !important;
+    height: 9px !important;
+    box-sizing: content-box !important;
+    border: solid #234f78 !important;
+    border-width: 0 2px 2px 0 !important;
+    border-radius: 0 !important;
+    background: none !important;
+    box-shadow: none !important;
+    transform: translate(-50%, -50%) rotate(45deg) !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: none !important;
+    animation: none !important;
+}
+
+html.theme-light #app-mount .bodyList_dvN-MP.scrollerBase_tqapBM.auto_tqapBM.scrollbarGutterStable_tqapBM:not(.theme-dark, .theme-dark *),
+#app-mount.theme-light .bodyList_dvN-MP.scrollerBase_tqapBM.auto_tqapBM.scrollbarGutterStable_tqapBM:not(.theme-dark, .theme-dark *),
+#app-mount .theme-light .bodyList_dvN-MP.scrollerBase_tqapBM.auto_tqapBM.scrollbarGutterStable_tqapBM:not(.theme-dark, .theme-dark *),
+.theme-light #app-mount .bodyList_dvN-MP.scrollerBase_tqapBM.auto_tqapBM.scrollbarGutterStable_tqapBM:not(.theme-dark, .theme-dark *) {
+    scrollbar-color: auto !important;
+    scrollbar-width: auto !important;
+}
+
+html.theme-light #app-mount .bodyList_dvN-MP.scrollerBase_tqapBM.auto_tqapBM.scrollbarGutterStable_tqapBM:not(.theme-dark, .theme-dark *)::-webkit-scrollbar-thumb,
+#app-mount.theme-light .bodyList_dvN-MP.scrollerBase_tqapBM.auto_tqapBM.scrollbarGutterStable_tqapBM:not(.theme-dark, .theme-dark *)::-webkit-scrollbar-thumb,
+#app-mount .theme-light .bodyList_dvN-MP.scrollerBase_tqapBM.auto_tqapBM.scrollbarGutterStable_tqapBM:not(.theme-dark, .theme-dark *)::-webkit-scrollbar-thumb,
+.theme-light #app-mount .bodyList_dvN-MP.scrollerBase_tqapBM.auto_tqapBM.scrollbarGutterStable_tqapBM:not(.theme-dark, .theme-dark *)::-webkit-scrollbar-thumb {
+    background: linear-gradient(90deg,#c8dff0,#9fbfda 47%,#769ab9) !important;
+    background-color: #9fbfda !important;
+    box-shadow: inset 0 0 0 1px #7597b7, inset 1px 1px 2px #ffffff99 !important;
+}
+
+html.theme-light #app-mount .bodyList_dvN-MP.scrollerBase_tqapBM.auto_tqapBM.scrollbarGutterStable_tqapBM:not(.theme-dark, .theme-dark *)::-webkit-scrollbar-thumb:hover,
+#app-mount.theme-light .bodyList_dvN-MP.scrollerBase_tqapBM.auto_tqapBM.scrollbarGutterStable_tqapBM:not(.theme-dark, .theme-dark *)::-webkit-scrollbar-thumb:hover,
+#app-mount .theme-light .bodyList_dvN-MP.scrollerBase_tqapBM.auto_tqapBM.scrollbarGutterStable_tqapBM:not(.theme-dark, .theme-dark *)::-webkit-scrollbar-thumb:hover,
+.theme-light #app-mount .bodyList_dvN-MP.scrollerBase_tqapBM.auto_tqapBM.scrollbarGutterStable_tqapBM:not(.theme-dark, .theme-dark *)::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(90deg,#effcff,#92d9ff 45%,#328bd2) !important;
+    background-color: #92d9ff !important;
+    box-shadow: inset 0 0 0 1px #438cc9, inset 1px 1px 2px #ffffff99 !important;
+}
+
+html.theme-light #app-mount .bodyList_dvN-MP.scrollerBase_tqapBM.auto_tqapBM.scrollbarGutterStable_tqapBM:not(.theme-dark, .theme-dark *)::-webkit-scrollbar-thumb:active,
+#app-mount.theme-light .bodyList_dvN-MP.scrollerBase_tqapBM.auto_tqapBM.scrollbarGutterStable_tqapBM:not(.theme-dark, .theme-dark *)::-webkit-scrollbar-thumb:active,
+#app-mount .theme-light .bodyList_dvN-MP.scrollerBase_tqapBM.auto_tqapBM.scrollbarGutterStable_tqapBM:not(.theme-dark, .theme-dark *)::-webkit-scrollbar-thumb:active,
+.theme-light #app-mount .bodyList_dvN-MP.scrollerBase_tqapBM.auto_tqapBM.scrollbarGutterStable_tqapBM:not(.theme-dark, .theme-dark *)::-webkit-scrollbar-thumb:active {
+    background: linear-gradient(90deg,#236ea9,#56a5e0 47%,#91c9ef) !important;
+    background-color: #56a5e0 !important;
+    box-shadow: inset 0 0 0 1px #236ea9, inset 1px 1px 2px #ffffff99 !important;
+}
+
+/* AeroCord v1.0.28 — Thin sidebar scrollbars */
+
+html.theme-light #app-mount
+:is(#channels.scroller_ysO7Gy, .scroller_Bce46W).thin_tqapBM:not(.theme-dark, .theme-dark *) {
+    scrollbar-color: auto !important;
+    scrollbar-width: auto !important;
+}
+
+html.theme-light #app-mount
+:is(#channels.scroller_ysO7Gy, .scroller_Bce46W).thin_tqapBM:not(.theme-dark, .theme-dark *)::-webkit-scrollbar {
+    width: 8px !important;
+}
+
+html.theme-light #app-mount
+:is(#channels.scroller_ysO7Gy, .scroller_Bce46W).thin_tqapBM:not(.theme-dark, .theme-dark *)::-webkit-scrollbar-track {
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+html.theme-light #app-mount
+:is(#channels.scroller_ysO7Gy, .scroller_Bce46W).thin_tqapBM:not(.theme-dark, .theme-dark *)::-webkit-scrollbar-thumb {
+    background: #91b1cd !important;
+    border: 2px solid transparent !important;
+    background-clip: padding-box !important;
+    border-radius: 8px !important;
+    box-shadow: none !important;
+}
+
+html.theme-light #app-mount
+:is(#channels.scroller_ysO7Gy, .scroller_Bce46W).thin_tqapBM:not(.theme-dark, .theme-dark *)::-webkit-scrollbar-thumb:hover {
+    background-color: #68afe0 !important;
+}
+
+html.theme-light #app-mount
+:is(#channels.scroller_ysO7Gy, .scroller_Bce46W).thin_tqapBM:not(.theme-dark, .theme-dark *)::-webkit-scrollbar-thumb:active {
+    background-color: #4788ba !important;
+}
+
+
+/* AeroCord v1.0.29 — Settings sidebar scrollbar */
+
+html.theme-light #app-mount
+.navScroller_cR4ic2.thin_tqapBM:not(.theme-dark, .theme-dark *) {
+    scrollbar-color: auto !important;
+    scrollbar-width: auto !important;
+}
+
+html.theme-light #app-mount
+.navScroller_cR4ic2.thin_tqapBM:not(.theme-dark, .theme-dark *)::-webkit-scrollbar {
+    width: 8px !important;
+}
+
+html.theme-light #app-mount
+.navScroller_cR4ic2.thin_tqapBM:not(.theme-dark, .theme-dark *)::-webkit-scrollbar-track {
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+html.theme-light #app-mount
+.navScroller_cR4ic2.thin_tqapBM:not(.theme-dark, .theme-dark *)::-webkit-scrollbar-thumb {
+    background: #91b1cd !important;
+    border: 2px solid transparent !important;
+    background-clip: padding-box !important;
+    border-radius: 8px !important;
+    box-shadow: none !important;
+}
+
+html.theme-light #app-mount
+.navScroller_cR4ic2.thin_tqapBM:not(.theme-dark, .theme-dark *)::-webkit-scrollbar-thumb:hover {
+    background-color: #68afe0 !important;
+}
+
+html.theme-light #app-mount
+.navScroller_cR4ic2.thin_tqapBM:not(.theme-dark, .theme-dark *)::-webkit-scrollbar-thumb:active {
+    background-color: #4788ba !important;
+}
+
+
+/* AeroCord v1.0.30 — Match Friends and Settings scrollbar colours */
+html.theme-light #app-mount .peopleList_wVFOQW.scrollerBase_tqapBM.auto_tqapBM:not(.theme-dark, .theme-dark *),
+#app-mount.theme-light .peopleList_wVFOQW.scrollerBase_tqapBM.auto_tqapBM:not(.theme-dark, .theme-dark *),
+#app-mount .theme-light .peopleList_wVFOQW.scrollerBase_tqapBM.auto_tqapBM:not(.theme-dark, .theme-dark *),
+.theme-light #app-mount .peopleList_wVFOQW.scrollerBase_tqapBM.auto_tqapBM:not(.theme-dark, .theme-dark *),
+html.theme-light #app-mount .scroller_nNq2Vb.scrollerBase_tqapBM.auto_tqapBM:not(.theme-dark, .theme-dark *),
+#app-mount.theme-light .scroller_nNq2Vb.scrollerBase_tqapBM.auto_tqapBM:not(.theme-dark, .theme-dark *),
+#app-mount .theme-light .scroller_nNq2Vb.scrollerBase_tqapBM.auto_tqapBM:not(.theme-dark, .theme-dark *),
+.theme-light #app-mount .scroller_nNq2Vb.scrollerBase_tqapBM.auto_tqapBM:not(.theme-dark, .theme-dark *) {
+    scrollbar-color: auto !important;
+    scrollbar-width: auto !important;
+}
+
+html.theme-light #app-mount .peopleList_wVFOQW.scrollerBase_tqapBM.auto_tqapBM:not(.theme-dark, .theme-dark *)::-webkit-scrollbar-thumb,
+#app-mount.theme-light .peopleList_wVFOQW.scrollerBase_tqapBM.auto_tqapBM:not(.theme-dark, .theme-dark *)::-webkit-scrollbar-thumb,
+#app-mount .theme-light .peopleList_wVFOQW.scrollerBase_tqapBM.auto_tqapBM:not(.theme-dark, .theme-dark *)::-webkit-scrollbar-thumb,
+.theme-light #app-mount .peopleList_wVFOQW.scrollerBase_tqapBM.auto_tqapBM:not(.theme-dark, .theme-dark *)::-webkit-scrollbar-thumb,
+html.theme-light #app-mount .scroller_nNq2Vb.scrollerBase_tqapBM.auto_tqapBM:not(.theme-dark, .theme-dark *)::-webkit-scrollbar-thumb,
+#app-mount.theme-light .scroller_nNq2Vb.scrollerBase_tqapBM.auto_tqapBM:not(.theme-dark, .theme-dark *)::-webkit-scrollbar-thumb,
+#app-mount .theme-light .scroller_nNq2Vb.scrollerBase_tqapBM.auto_tqapBM:not(.theme-dark, .theme-dark *)::-webkit-scrollbar-thumb,
+.theme-light #app-mount .scroller_nNq2Vb.scrollerBase_tqapBM.auto_tqapBM:not(.theme-dark, .theme-dark *)::-webkit-scrollbar-thumb {
+    background: linear-gradient(90deg, #c8dff0, #9fbfda 47%, #769ab9) !important;
+    background-color: #9fbfda !important;
+    box-shadow: inset 0 0 0 1px #7597b7, inset 1px 1px 2px #ffffff99 !important;
+}
+
+html.theme-light #app-mount .peopleList_wVFOQW.scrollerBase_tqapBM.auto_tqapBM:not(.theme-dark, .theme-dark *)::-webkit-scrollbar-thumb:hover,
+#app-mount.theme-light .peopleList_wVFOQW.scrollerBase_tqapBM.auto_tqapBM:not(.theme-dark, .theme-dark *)::-webkit-scrollbar-thumb:hover,
+#app-mount .theme-light .peopleList_wVFOQW.scrollerBase_tqapBM.auto_tqapBM:not(.theme-dark, .theme-dark *)::-webkit-scrollbar-thumb:hover,
+.theme-light #app-mount .peopleList_wVFOQW.scrollerBase_tqapBM.auto_tqapBM:not(.theme-dark, .theme-dark *)::-webkit-scrollbar-thumb:hover,
+html.theme-light #app-mount .scroller_nNq2Vb.scrollerBase_tqapBM.auto_tqapBM:not(.theme-dark, .theme-dark *)::-webkit-scrollbar-thumb:hover,
+#app-mount.theme-light .scroller_nNq2Vb.scrollerBase_tqapBM.auto_tqapBM:not(.theme-dark, .theme-dark *)::-webkit-scrollbar-thumb:hover,
+#app-mount .theme-light .scroller_nNq2Vb.scrollerBase_tqapBM.auto_tqapBM:not(.theme-dark, .theme-dark *)::-webkit-scrollbar-thumb:hover,
+.theme-light #app-mount .scroller_nNq2Vb.scrollerBase_tqapBM.auto_tqapBM:not(.theme-dark, .theme-dark *)::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(90deg, #effcff, #92d9ff 45%, #328bd2) !important;
+    background-color: #92d9ff !important;
+    box-shadow: inset 0 0 0 1px #438cc9, inset 1px 1px 2px #ffffff99 !important;
+}
+
+html.theme-light #app-mount .peopleList_wVFOQW.scrollerBase_tqapBM.auto_tqapBM:not(.theme-dark, .theme-dark *)::-webkit-scrollbar-thumb:active,
+#app-mount.theme-light .peopleList_wVFOQW.scrollerBase_tqapBM.auto_tqapBM:not(.theme-dark, .theme-dark *)::-webkit-scrollbar-thumb:active,
+#app-mount .theme-light .peopleList_wVFOQW.scrollerBase_tqapBM.auto_tqapBM:not(.theme-dark, .theme-dark *)::-webkit-scrollbar-thumb:active,
+.theme-light #app-mount .peopleList_wVFOQW.scrollerBase_tqapBM.auto_tqapBM:not(.theme-dark, .theme-dark *)::-webkit-scrollbar-thumb:active,
+html.theme-light #app-mount .scroller_nNq2Vb.scrollerBase_tqapBM.auto_tqapBM:not(.theme-dark, .theme-dark *)::-webkit-scrollbar-thumb:active,
+#app-mount.theme-light .scroller_nNq2Vb.scrollerBase_tqapBM.auto_tqapBM:not(.theme-dark, .theme-dark *)::-webkit-scrollbar-thumb:active,
+#app-mount .theme-light .scroller_nNq2Vb.scrollerBase_tqapBM.auto_tqapBM:not(.theme-dark, .theme-dark *)::-webkit-scrollbar-thumb:active,
+.theme-light #app-mount .scroller_nNq2Vb.scrollerBase_tqapBM.auto_tqapBM:not(.theme-dark, .theme-dark *)::-webkit-scrollbar-thumb:active {
+    background: linear-gradient(90deg, #236ea9, #56a5e0 47%, #91c9ef) !important;
+    background-color: #56a5e0 !important;
+    box-shadow: inset 0 0 0 1px #236ea9, inset 1px 1px 2px #ffffff99 !important;
+}
+
+/* Profile banner Friend and More buttons — keep banner itself untouched. */
+:is(#app-mount, html) :is(.theme-light, .theme-light *).bannerButton_C4gRrZ:is([aria-label="Friend"], [aria-label="More"]):not(.theme-dark, .theme-dark *) {
+    background: linear-gradient(180deg, #fff 0%, #eaf3fb 48%, #bfd4e8 52%, #e4effa 100%) !important;
+    border-color: #8da6bf !important;
+    color: #263d54 !important;
+    box-shadow: inset 0 0 0 1px #ffffffcc, 0 1px 3px #00000030 !important;
+}
+
+:is(#app-mount, html) :is(.theme-light, .theme-light *).bannerButton_C4gRrZ:is([aria-label="Friend"], [aria-label="More"]):not(.theme-dark, .theme-dark *, :disabled, [aria-disabled="true"], [aria-busy="true"]):hover {
+    background: linear-gradient(#f5fbff, #c4e3fc) !important;
+    border-color: #8ab9df !important;
+    box-shadow: inset 0 0 0 1px #ffffffdd, 0 0 4px #69b8ff55 !important;
+}
+
+:is(#app-mount, html) :is(.theme-light, .theme-light *).bannerButton_C4gRrZ:is([aria-label="Friend"], [aria-label="More"]):not(.theme-dark, .theme-dark *, :disabled, [aria-disabled="true"], [aria-busy="true"]):is(:active, [aria-expanded="true"], [data-pressed="true"], [data-pressed=""]) {
+    background: linear-gradient(#9ec5e7, #e1f1ff) !important;
+    border-color: #569de5 !important;
+    box-shadow: inset 0 1px 4px #355e852e, inset 0 0 0 1px #ffffff99 !important;
+}
+
+:is(#app-mount, html) :is(.theme-light, .theme-light *).bannerButton_C4gRrZ:is([aria-label="Friend"], [aria-label="More"]):not(.theme-dark, .theme-dark *):is(:disabled, [aria-disabled="true"], [aria-busy="true"]) {
+    background: linear-gradient(#edf2f7, #cedbe7) !important;
+    color: #64778a !important;
+    border-color: #a9b9c9 !important;
+    box-shadow: inset 0 0 0 1px #ffffff99 !important;
+}
+
+:is(#app-mount, html) :is(.theme-light, .theme-light *).bannerButton_C4gRrZ:is([aria-label="Friend"], [aria-label="More"]):not(.theme-dark, .theme-dark *) > svg {
+    color: inherit !important;
+}
+
+:is(#app-mount, html) :is(.theme-light, .theme-light *).bannerButton_C4gRrZ:is([aria-label="Friend"], [aria-label="More"]):not(.theme-dark, .theme-dark *) > svg path[fill="currentColor"] {
+    fill: currentColor !important;
+}
+
+:is(#app-mount, html) :is(.theme-light, .theme-light *).bannerButton_C4gRrZ:is([aria-label="Friend"], [aria-label="More"]):not(.theme-dark, .theme-dark *):focus-visible {
+    outline: 2px solid #409cff !important;
+    outline-offset: 2px !important;
+}
+
+/* AeroCord v1.0.32 — Unify the three large scrollbars only.
+   Replaces v1.0.31; do not retain its broad rules. */
+
+html #app-mount :is(.theme-light, .theme-light *):is(.scroller_8AE1Qq.scrollerBase_tqapBM.customTheme_tqapBM, .peopleList_wVFOQW.scrollerBase_tqapBM.auto_tqapBM, .scroller_nNq2Vb.scrollerBase_tqapBM.auto_tqapBM):not(.theme-dark, .theme-dark *) {
+    scrollbar-color: auto !important;
+    scrollbar-width: auto !important;
+}
+
+html #app-mount :is(.theme-light, .theme-light *):is(.scroller_8AE1Qq.scrollerBase_tqapBM.customTheme_tqapBM, .peopleList_wVFOQW.scrollerBase_tqapBM.auto_tqapBM, .scroller_nNq2Vb.scrollerBase_tqapBM.auto_tqapBM):not(.theme-dark, .theme-dark *)::-webkit-scrollbar {
+    width: 12px !important;
+}
+
+html #app-mount :is(.theme-light, .theme-light *):is(.scroller_8AE1Qq.scrollerBase_tqapBM.customTheme_tqapBM, .peopleList_wVFOQW.scrollerBase_tqapBM.auto_tqapBM, .scroller_nNq2Vb.scrollerBase_tqapBM.auto_tqapBM):not(.theme-dark, .theme-dark *)::-webkit-scrollbar-track, html #app-mount :is(.theme-light, .theme-light *):is(.scroller_8AE1Qq.scrollerBase_tqapBM.customTheme_tqapBM, .peopleList_wVFOQW.scrollerBase_tqapBM.auto_tqapBM, .scroller_nNq2Vb.scrollerBase_tqapBM.auto_tqapBM):not(.theme-dark, .theme-dark *)::-webkit-scrollbar-track-piece {
+    background: linear-gradient(90deg, #c0d4e5, #dceaf5 48%, #c4d9ea) !important;
+    box-shadow: inset 1px 0 2px #809eb82b !important;
+}
+
+html #app-mount :is(.theme-light, .theme-light *):is(.scroller_8AE1Qq.scrollerBase_tqapBM.customTheme_tqapBM, .peopleList_wVFOQW.scrollerBase_tqapBM.auto_tqapBM, .scroller_nNq2Vb.scrollerBase_tqapBM.auto_tqapBM):not(.theme-dark, .theme-dark *)::-webkit-scrollbar-thumb {
+    background: linear-gradient(90deg, #c8dff0, #9fbfda 47%, #769ab9) !important;
+    background-color: #9fbfda !important;
+    background-clip: border-box !important;
+    border: 1px solid #7597b7 !important;
+    border-radius: 8px !important;
+    box-shadow: inset 0 0 0 1px #7597b7, inset 1px 1px 2px #ffffff99 !important;
+}
+
+html #app-mount :is(.theme-light, .theme-light *):is(.scroller_8AE1Qq.scrollerBase_tqapBM.customTheme_tqapBM, .peopleList_wVFOQW.scrollerBase_tqapBM.auto_tqapBM, .scroller_nNq2Vb.scrollerBase_tqapBM.auto_tqapBM):not(.theme-dark, .theme-dark *)::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(90deg, #effcff, #92d9ff 45%, #328bd2) !important;
+    background-color: #92d9ff !important;
+    border-color: #438cc9 !important;
+    box-shadow: inset 0 0 0 1px #438cc9, inset 1px 1px 2px #ffffff99 !important;
+}
+
+html #app-mount :is(.theme-light, .theme-light *):is(.scroller_8AE1Qq.scrollerBase_tqapBM.customTheme_tqapBM, .peopleList_wVFOQW.scrollerBase_tqapBM.auto_tqapBM, .scroller_nNq2Vb.scrollerBase_tqapBM.auto_tqapBM):not(.theme-dark, .theme-dark *)::-webkit-scrollbar-thumb:active {
+    background: linear-gradient(90deg, #236ea9, #56a5e0 47%, #91c9ef) !important;
+    background-color: #56a5e0 !important;
+    border-color: #236ea9 !important;
+    box-shadow: inset 0 0 0 1px #236ea9, inset 1px 1px 2px #ffffff99 !important;
+}
+
+/* AeroCord v1.0.33 — Thin server icon list scrollbar */
+
+html.theme-light #app-mount
+.scroller_5dqHTG.thin_tqapBM:not(.theme-dark, .theme-dark *) {
+    scrollbar-color: auto !important;
+}
+
+html.theme-light #app-mount
+.scroller_5dqHTG.thin_tqapBM:not(.theme-dark, .theme-dark *)::-webkit-scrollbar-thumb {
+    background: #91b1cd !important;
+    background-clip: padding-box !important;
+    box-shadow: none !important;
+}
+
+html.theme-light #app-mount
+.scroller_5dqHTG.thin_tqapBM:not(.theme-dark, .theme-dark *)::-webkit-scrollbar-thumb:hover {
+    background-color: #68afe0 !important;
+}
+
+html.theme-light #app-mount
+.scroller_5dqHTG.thin_tqapBM:not(.theme-dark, .theme-dark *)::-webkit-scrollbar-thumb:active {
+    background-color: #4788ba !important;
+}

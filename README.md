@@ -2,7 +2,7 @@
 
 A Windows 7 Aero-inspired Discord theme for Vesktop and Vencord.
 
-Current version: 1.0.19
+Current version: 1.0.33
 
 ## Features
 
