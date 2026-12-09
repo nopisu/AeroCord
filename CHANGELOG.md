@@ -90,3 +90,58 @@
 - Confirmed functional dark mode compatibility.
 - Added project logo and screenshot gallery.
 - Redesigned the project README.
+
+## v1.0.39–v1.0.57
+
+### Light mode refinements
+
+- Improved game profiles and community cards.
+- Recoloured profile buttons, widgets, badges and server tags.
+- Refined attachment previews, upload controls and progress bars.
+- Improved attachment modification dialogs and spoiler checkboxes.
+- Refined GIF favourites and media interaction controls.
+- Expanded forum channel and thread customisation.
+- Improved activity cards and activity popup composers.
+- Removed unwanted header gradient artefacts.
+- Expanded Shop, Quests and Orbs customisation.
+- Redesigned badge directory tiles and progression cards.
+- Improved Shop filter checkboxes and theme tags.
+- Unified thick and thin scrollbar interaction effects.
+
+### Dark mode
+
+- Introduced comprehensive dark-mode equivalents for light-mode styling.
+- Added complementary dark Aero gradients and interaction colours.
+- Improved buttons, cards, menus, inputs and scrollbars.
+- Preserved personalised Nitro profile colours and artwork.
+- Refined forum backgrounds and profile controls.
+
+### Settings and dialogs
+
+- Improved message forwarding dialogs and destination selection.
+- Refined checkbox and radio button indicators.
+- Introduced dark blue styling for selected primary actions.
+- Recoloured settings close and appearance preview buttons.
+
+### Voice and video calls
+
+- Redesigned microphone, camera and secondary call controls.
+- Preserved muted microphone and disconnect indicators.
+- Recoloured the soundboard, search field and category sidebar.
+- Improved microphone and camera device menus.
+- Recoloured call options and region selection menus.
+- Corrected forced-dark popup styling in light mode.
+
+### Initial public release
+
+- Completed live testing in light and dark mode.
+- Updated the README and screenshot gallery.
+- Added 11 updated demonstration screenshots.
+- Documented compatibility and known limitations.
+
+### Planned improvements
+
+- Minor dark-mode server event creation refinements.
+- Additional testing of less frequently used interfaces.
+- CSS consolidation and performance optimisation.
+- Ongoing compatibility with Discord updates.

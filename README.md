@@ -7,12 +7,12 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-1.0.38-4682B4" alt="Version">
+  <img src="https://img.shields.io/badge/version-1.0.57-4682B4" alt="Version">
   <img src="https://img.shields.io/badge/Vesktop-supported-4682B4" alt="Vesktop">
   <img src="https://img.shields.io/badge/Vencord-compatible-4682B4" alt="Vencord">
 </p>
 
-![AeroCord server interface](screenshots/server.png)
+![AeroCord server interface](screenshots/server-light.png)
 
 ## About
 
@@ -23,7 +23,7 @@ visuals of Windows 7 Aero and Frutiger Aero.
 The project focuses on bringing a cohesive, nostalgic
 appearance to the modern Discord interface.
 
-Current version: 1.0.38
+Current version: 1.0.57
 
 ## Features
 
@@ -35,17 +35,27 @@ Current version: 1.0.38
 - Customised settings, dropdowns and input fields
 - Recoloured friends lists and voice call controls
 - Preservation of personalised Nitro profile colours
-- Light and dark mode support
+- Comprehensive light and dark mode styling
+- Customised forums and thread controls
+- Redesigned Shop, Quests and badge directory elements
+- Themed soundboard and voice call controls
+- Custom microphone, camera and call settings menus
+- Consistent checkbox, radio button and dropdown styling
 
 ## Light and dark mode
 
 | Light mode | Dark mode |
 | --- | --- |
-| ![Light mode](screenshots/friendslist.png) | ![Dark mode](screenshots/friendslistdark.png) |
+| ![Light mode](screenshots/friends-light.png) | ![Dark mode](screenshots/friends-dark.png) |
 
-AeroCord primarily focuses on light mode. Dark mode is
-functional but may receive additional visual refinements
-in future updates.
+AeroCord supports both light and dark mode, with dedicated
+colour palettes, gradients and interaction effects for each.
+
+### Dark mode server interface
+
+![Dark mode server interface](screenshots/server-dark.png)
+
+Both appearance modes have undergone live testing.
 
 ## Screenshots
 
@@ -53,23 +63,23 @@ in future updates.
 
 | Full profile | Mini profile |
 | --- | --- |
-| ![Full profile](screenshots/profile.png) | ![Mini profile](screenshots/miniprofile.png) |
+| ![Full profile](screenshots/profile-default.png) | ![Mini profile](screenshots/mini-profile.png) |
 
 ### Custom Nitro profiles
 
-![Nitro profile](screenshots/profilenitro.png)
+![Nitro profile](screenshots/profile-nitro.png)
 
 ### Direct messages and calls
 
 | Direct messages | Voice call |
 | --- | --- |
-| ![Direct messages](screenshots/dm.png) | ![Voice call](screenshots/directcall.png) |
+| ![Direct messages](screenshots/direct-messages.png) | ![Voice call](screenshots/direct-call.png) |
 
 ### Settings and friends
 
 | Settings | Add Friend |
 | --- | --- |
-| ![Settings](screenshots/settings.png) | ![Add Friend](screenshots/addfriend.png) |
+| ![Settings](screenshots/settings.png) | ![Add Friend](screenshots/add-friend.png) |
 
 ## Installation
 
@@ -94,6 +104,12 @@ Other operating systems and Discord clients have not been
 comprehensively tested.
 
 Discord updates may occasionally break theme elements.
+
+### Known limitations
+
+- Minor dark mode refinements are planned for server event creation.
+- Less frequently used interfaces may need further testing.
+- English is recommended for the most complete theming experience.
 
 ## Reporting issues
 
@@ -120,8 +136,13 @@ affiliated with Discord or Microsoft.
 
 ## Licensing
 
-Upstream licensing and redistribution permissions are
-pending clarification.
+AeroCord is published with permission from Marda33,
+the creator of SkeuoCord.
+
+[Upstream permission](https://github.com/Marda33/SkeuoCord/issues/171#issuecomment-7457204537)
+
+SkeuoCord remains subject to its own copyright and licensing terms.
+No separate open-source licence has been selected for AeroCord yet.
 
 See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
 for additional information.
